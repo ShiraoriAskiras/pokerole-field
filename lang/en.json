@@ -1,0 +1,976 @@
+{
+  "PKF": {
+    "Weather": {
+      "none": "No weather",
+      "sunny": {
+        "Name": "Sunny",
+        "Flavor": "Bright sunlight shines through the area. It's hot, you feel thirsty and tired.",
+        "Habitat": "Found naturally in plains, tropical areas and semi-desert regions. Wild Pokémon look for shade or water to cool down.",
+        "Rules": {
+          "dice": "Fire-type moves add 1 extra die to their damage pool.",
+          "reduce": "Water-type moves have their total damage reduced by 1.",
+          "limit": "Cannot be active at night or where sunlight doesn't reach.",
+          "status": "No one can be afflicted with Frozen Solid, unless it was inflicted before the weather started.",
+          "interact": "Certain moves and abilities interact with this weather (e.g. Solar Beam, Morning Sun, Chlorophyll, Solar Power)."
+        }
+      },
+      "rain": {
+        "Name": "Rain",
+        "Flavor": "A heavy downpour. You are soaking wet, there are deep puddles and it is difficult to travel through.",
+        "Habitat": "Common in rainforests, lakesides and marshes. Some wild Pokémon seek shelter while others enjoy the rain in the open.",
+        "Rules": {
+          "dice": "Water-type moves add 1 extra die to their damage pool.",
+          "reduce": "Fire-type moves have their total damage reduced by 1.",
+          "limit": "Cannot be active indoors or where the rain cannot reach.",
+          "status": "No one can be afflicted with 2nd or 3rd degree Burn, unless it was inflicted before the rain started.",
+          "interact": "Certain moves and abilities interact with this weather (e.g. Thunder, Hurricane, Swift Swim)."
+        }
+      },
+      "sandstorm": {
+        "Name": "Sandstorm",
+        "Flavor": "A dense brown cloud of sand and tiny rocks covers the area. Visibility is poor and the sharp shards hurt your eyes and skin.",
+        "Habitat": "Common in deserts and dunes. Rock, Ground and Steel types barely mind it; everyone else runs for shelter.",
+        "Rules": {
+          "damage": "All Pokémon in battle that aren't Rock, Ground or Steel type take 1 typeless damage at the end of the round.",
+          "cover": "Full body cover prevents sandstorm damage.",
+          "stat": "Rock-type Pokémon on the field gain +1 Special Defense.",
+          "limit": "Cannot be active indoors or where the sand cannot reach.",
+          "interact": "Certain moves and abilities interact with this weather."
+        }
+      },
+      "snow": {
+        "Name": "Snow",
+        "Flavor": "Everything is covered in a thick layer of ice and snow, with snowflakes falling all around. It'd be beautiful if it wasn't so cold.",
+        "Habitat": "Common on tall mountains, in arctic regions and during most of winter. Wild Ice types thrive; most other Pokémon seek warmth.",
+        "Rules": {
+          "dice": "Ice-type moves add 1 extra die to their damage pool.",
+          "stat": "Ice-type Pokémon on the field gain +1 Defense.",
+          "chance": "+1 chance die on all chance rolls to inflict Frozen Solid.",
+          "ice": "The ice block created by Frozen Solid has 7 HP and 3 Defense.",
+          "interact": "Certain moves and abilities interact with this weather."
+        }
+      },
+      "hail": {
+        "Name": "Hail",
+        "Flavor": "Rain and sharp, heavy balls of ice fall hard enough to dent a ceiling or crash a window. Take refuge!",
+        "Habitat": "Found in plains and at high altitudes during certain parts of the year. Almost every Pokémon dislikes it; only Ice types can resist it.",
+        "Rules": {
+          "damage": "All Pokémon in battle that aren't Ice type take 1 typeless damage at the end of the round.",
+          "cover": "Full body cover prevents hail damage.",
+          "chance": "+1 chance die on all chance rolls to inflict Frozen Solid.",
+          "limit": "Cannot be active indoors or where the hail cannot reach.",
+          "interact": "Certain moves and abilities interact with this weather."
+        }
+      },
+      "desolate": {
+        "Name": "Desolate Sun",
+        "Flavor": "Extreme heat all around, even lava – some objects just burst into flames. You need special equipment to handle this.",
+        "Habitat": "Only found in completely arid deserts and volcanic areas. Only the most resilient wild Pokémon live here.",
+        "Rules": {
+          "dice": "Fire-type moves add 2 extra dice to their damage pool.",
+          "fail": "All Water-type moves fail.",
+          "lock": "No other weather can be activated. Only Typhoon or Strong Winds may override it.",
+          "status": "No one can be afflicted with Frozen Solid.",
+          "check": "At the start of each round, every non-Fire Pokémon with Vitality 4 or lower must pass a Vitality check with 2 successes or take 2 Fire-type damage."
+        }
+      },
+      "typhoon": {
+        "Name": "Typhoon",
+        "Flavor": "A great torrent quickly leaves everything underwater and you struggle to stay afloat through the crashing waves.",
+        "Habitat": "Rarely found inland, more often near the sea. Only Water types endure it; the rest risk being washed out to sea.",
+        "Rules": {
+          "dice": "Water-type moves add 2 extra dice to their damage pool.",
+          "fail": "All Fire-type moves fail.",
+          "lock": "No other weather can be activated. Only Desolate Sun or Strong Winds may override it.",
+          "status": "No one can be afflicted with Burn of any degree.",
+          "check": "At the start of each round, every non-Water Pokémon with Vitality 4 or lower must pass a Vitality check with 2 successes or take 2 Water-type damage."
+        }
+      },
+      "strongWinds": {
+        "Name": "Strong Winds",
+        "Flavor": "Strong wind currents lift and swirl everything in the air. You are either swept around or falling to the ground at great speed.",
+        "Habitat": "Only found above 30,000 feet. Flying and floating Pokémon stay in the air; others may fall or bump into each other.",
+        "Rules": {
+          "dice": "Flying-type moves add 2 extra dice to their damage pool.",
+          "se": "Flying types take no extra damage from super-effective moves.",
+          "lock": "No other weather can be activated. Once active, it cannot be overridden.",
+          "check": "At the start of each round, every Pokémon except Flying types and those with Levitate, with Dexterity 4 or lower, must pass a Dexterity check with 2 successes or take 2 typeless damage."
+        }
+      },
+      "overcast": {
+        "Name": "Overcast",
+        "Flavor": "A closed grey blanket of clouds swallows the sunlight. It's cool and quiet.",
+        "Habitat": "Possible anywhere. Wild Pokémon behave as usual – only the mood is a little gloomier.",
+        "Rules": {
+          "mild": "Ambient weather – no rule effects. Does not count as special weather for moves and abilities."
+        }
+      },
+      "drizzle": {
+        "Name": "Drizzle",
+        "Flavor": "Fine droplets hang in the air. Not enough to get soaked – but enough to notice.",
+        "Habitat": "Common on coasts, in forests and mountain valleys. Water types like to come out, most others barely mind.",
+        "Rules": {
+          "mild": "Ambient weather – no rule effects. Does not count as special weather for moves and abilities."
+        }
+      },
+      "breeze": {
+        "Name": "Light Breeze",
+        "Flavor": "A pleasant wind sweeps across the land, leaves dance through the air.",
+        "Habitat": "Anywhere outdoors. Flying types ride the updrafts, Grass types rustle their leaves.",
+        "Rules": {
+          "mild": "Ambient weather – no rule effects. Does not count as special weather for moves and abilities."
+        }
+      },
+      "fog": {
+        "Name": "Fog",
+        "Flavor": "Thick fog lies over the area. Shapes blur after just a few metres.",
+        "Habitat": "Common in the early morning, over lakes and moors. Ghost types feel right at home.",
+        "Rules": {
+          "mild": "Ambient weather – no rule effects. Does not count as special weather for moves and abilities."
+        }
+      },
+      "lightSnow": {
+        "Name": "Light Snowfall",
+        "Flavor": "A few flakes drift down from the sky and barely settle.",
+        "Habitat": "In cold regions and during winter. Ice types perk up, others look for a warm spot.",
+        "Rules": {
+          "mild": "Ambient weather – no rule effects. Does not count as special weather for moves and abilities."
+        }
+      }
+    },
+    "Card": {
+      "Remaining": "{n} rds left"
+    },
+    "Chat": {
+      "Speaker": "Weather",
+      "WeatherEnded": "The weather clears – {name} has ended.",
+      "MoveFails": "{move} ({type}) fails – {weather} snuffs out the move!",
+      "IceBlock": "{name} is frozen solid. In {weather} the ice block has {hp} HP and {def} Defense.",
+      "SpeakerTerrain": "Terrain",
+      "TerrainEnded": "{name} fades away.",
+      "Cured": "{terrain}: conditions cured",
+      "ReactionBlocked": "{name} can't use {move} on Psychic Terrain – reactions are blocked for grounded Pokémon.",
+      "SpeakerCondition": "Field effect",
+      "ConditionEnded": "{name} ends.",
+      "Raw": "{t}",
+      "SpeakerTime": "Time of day",
+      "TimeEnded": "Time of day reset ({name}).",
+      "SpeakerEnv": "Environment",
+      "EnvEnded": "Environment reset ({name}).",
+      "SpeakerChallenge": "Challenge"
+    },
+    "Damage": {
+      "NoteDice": "{type} move: +{n} dice to the damage pool",
+      "NoteReduce": "{type} move: total damage −{n}",
+      "NoteNoSE": "No extra damage from weaknesses of: {types}",
+      "FieldTitle": "Field effects",
+      "ApplyField": "Apply weather rules",
+      "DialogTitle": "Damage roll: {move}",
+      "HoldBack": "Hold Back",
+      "Normal": "Normal",
+      "Crit": "Critical Hit",
+      "CritText": "A critical hit! ",
+      "HoldBackText": "They're holding back! ",
+      "ChatDice": "+{n} dice from {weather}",
+      "ChatReduced": "−{n} damage from {weather}",
+      "ChatNoSE": "{weather}: the Flying weakness doesn't count.",
+      "Deals": "The attack deals {n} damage!",
+      "Took": "{name} took {n} damage!",
+      "NoDamage": "{name} didn't take any damage.",
+      "Healed": "{name} restored {n} HP.",
+      "Apply": "Apply Damage",
+      "Recoil": "Roll Recoil Damage",
+      "NotePowerZero": "{type} move: Power 0",
+      "ChatPower": "Power {n} due to {name}",
+      "NoteConvert": "{from} move counts as {to}",
+      "NoteNoSEFrom": "No super-effective damage from {type}",
+      "NoteGravity": "Ground move: Ground immunity is removed",
+      "NoteForceField": "{name} ({side}): damage −1",
+      "ChatConvert": "{from} becomes {to}",
+      "ChatNoSEFrom": "{name}: no super-effective damage",
+      "ChatForceField": "−1 damage from {name}",
+      "HealButton": "Heal {n} HP",
+      "SingleTargetLimit": "{move} can only target a single Pokémon - you have {n} selected.",
+      "RankTargetLimit": "{name}'s rank only allows targeting up to {max} target(s) at once - you have {n} selected.",
+      "NoteNoCrit": "{name} ({side}): no Critical Hits",
+      "ChatNoCrit": "{name}: no Critical Hit – counts as a regular hit",
+      "ChatDiceMinus": "−{n} dice from {weather}",
+      "NoteDiceFrom": "{name}: {type} move +{n} dice",
+      "NoteDiceAll": "{name}: {n} dice on all damage pools"
+    },
+    "Eff": {
+      "Immune": "It doesn't affect the target…",
+      "Super": "It's super effective! (+{n})",
+      "NotVery": "It's not very effective… ({n})",
+      "Opt": {
+        "m3": "Triple Not Very Effective (−3)",
+        "m2": "Double Not Very Effective (−2)",
+        "m1": "Not Very Effective (−1)",
+        "0": "Neutral",
+        "p1": "Super Effective (+1)",
+        "p2": "Double Super Effective (+2)",
+        "p3": "Triple Super Effective (+3)"
+      }
+    },
+    "Roll": {
+      "Successes": "{n} successes",
+      "Rerolls": "({n} of {of} rerolled)"
+    },
+    "Round": {
+      "EndTitle": "End of round: {weather}",
+      "EndText": "Each affected Pokémon takes {n} damage. Not affected: {immune}.",
+      "CoverHint": "Anyone with full body cover (or protected by an ability) takes no damage – just don't apply it.",
+      "ApplyOne": "Apply {n} damage",
+      "ApplyAll": "Apply all damage",
+      "StartTitle": "Start of round: {weather}",
+      "StartText": "Pokémon with {attr} {max} or lower need a {attr} check with {s} successes – or take {n} {type} damage.",
+      "Typeless": "typeless",
+      "CheckButton": "Roll {attr} ({n})",
+      "CheckFlavor": "{attr} check against {weather} ({s} successes needed)",
+      "CheckPassed": "{name} weathers the storm!",
+      "CheckFailed": "{name} fails and takes {n} {type} damage.",
+      "HealTitle": "End of round: {terrain}",
+      "HealText": "Everyone on the “{side}” side heals {n} HP.",
+      "HealOne": "+{n} HP",
+      "HealAll": "Heal all"
+    },
+    "Attr": {
+      "vitality": "Vitality",
+      "dexterity": "Dexterity"
+    },
+    "Notify": {
+      "GMOnly": "Only the GM can change the weather.",
+      "ActorMissing": "That Pokémon doesn't exist anymore.",
+      "NotOwner": "You need ownership of this Pokémon to do that.",
+      "AilmentBlocked": "{weather}: {name} can't be afflicted with “{ailment}” right now.",
+      "ChanceBonus": "+{n} chance dice from {weather}",
+      "GravityPenalty": "Gravity: {move} gets an extra Low Accuracy {n}.",
+      "SelectToken": "Select one or more tokens first.",
+      "StatBlocked": "{weather}: {name}'s stats can't be lowered right now.",
+      "NoGM": "No GM online – the weather can't be changed right now.",
+      "Requested": "Sent to the GM.",
+      "NightPenalty": "Night: {move} gets an extra Low Accuracy {n}.",
+      "FogPenalty": "Fog/Darkness: {move} gets an extra Low Accuracy {n}.",
+      "NoEvasion": "{name}: evasion isn't possible here.",
+      "NoClash": "{name}: clash isn't possible here."
+    },
+    "Visual": {
+      "Sandstorm": "Pokérole: Sandstorm",
+      "Hail": "Pokérole: Hail",
+      "Desolate": "Pokérole: Scorching heat",
+      "Typhoon": "Pokérole: Typhoon",
+      "Winds": "Pokérole: Strong winds",
+      "Drizzle": "Pokérole: Drizzle",
+      "Breeze": "Pokérole: Light breeze",
+      "Fog": "Pokérole: Fog",
+      "LightSnow": "Pokérole: Light snowfall"
+    },
+    "Picker": {
+      "Title": "Weather",
+      "Scene": "Scene",
+      "Current": "Current",
+      "RoundsLeft": "rounds left",
+      "SpecialHint": "Special weather – locks other weather",
+      "ShowRules": "Show rules",
+      "Duration": "Duration in rounds",
+      "DurationHint": "0 = until you end it",
+      "Visual": "Look on the battlefield",
+      "VisualDefault": "Match the weather",
+      "VisualNone": "No particles",
+      "Clear": "End weather",
+      "LockedTitle": "Weather is locked",
+      "LockedText": "By the rules, {current} prevents {next} from being activated. Switch anyway?",
+      "TitleTerrain": "Terrain",
+      "ClearTerrain": "End terrain",
+      "TerrainHint": "A terrain can be active alongside the weather – but only one at a time. A new terrain replaces the old one.",
+      "Side": "Side of the field",
+      "SideHint": "Only for terrains that affect one side (Grassy Terrain). Default: side of the selected token.",
+      "TitleCondition": "Field effects",
+      "Unlimited": "unlimited",
+      "ActiveConditions": "Active in this scene",
+      "Remove": "Remove",
+      "TriggerHazards": "Trigger hazards for selected tokens",
+      "UserSide": "User's side",
+      "UserSideHint": "Default: selected token. Entry hazards automatically go to the opposing side.",
+      "DurationDefault": "Default",
+      "DurationConditionHint": "Empty = the move's rules value, 0 = unlimited",
+      "NeedsWeatherTitle": "No Hail or Snow",
+      "NeedsWeatherText": "By the rules, {name} fails unless Hail or Snow is active. Activate anyway?",
+      "NeedsWeatherHint": "Only in Hail or Snow",
+      "TitleTime": "Time of day",
+      "ClearTime": "Reset time of day",
+      "TimeHint": "The time of day applies in addition to weather and terrain. Resetting restores the scene's previous darkness.",
+      "Darkness": "Adjust scene darkness",
+      "DarknessHint": "Sets the scene's Foundry darkness to match the time of day, with a smooth transition.",
+      "NightTitle": "It's night",
+      "NightText": "By the rules, {name} can't be active at night. Activate anyway?",
+      "GroupRules": "Weather with rule effects",
+      "GroupMild": "Ambient weather",
+      "GroupMildHint": "Homebrew, not in the rulebook: visuals and atmosphere only, no rule effects.",
+      "TitleEnv": "Environment",
+      "ClearEnv": "Reset environment",
+      "GroupOutdoor": "Outdoors",
+      "GroupIndoor": "Indoors",
+      "GroupIndoorHint": "Indoors, weather that by the rules can't be active inside isn't possible – such weather ends when switching.",
+      "IndoorTitle": "Indoors",
+      "IndoorText": "By the rules, {name} can't be active indoors. Activate anyway?",
+      "TitleChallenge": "Environmental challenges",
+      "ChallengeHint": "Optional rules from the rulebook (p. 90–91). Tournaments usually use one or two at once. Default duration: whole scene."
+    },
+    "Info": {
+      "Title": "Weather & terrain",
+      "Empty": "Neither weather nor terrain is active in this scene right now.",
+      "Change": "Change weather",
+      "ChangeTerrain": "Change terrain",
+      "ChangeCondition": "Field effects",
+      "ChangeTime": "Time of day",
+      "ChangeEnv": "Environment",
+      "ChangeChallenge": "Challenges"
+    },
+    "Badge": {
+      "Rounds": "{n} rds",
+      "SetWeather": "Weather",
+      "TooltipGM": "Click: open window · Right-click: rules · Drag: move · Double-click: back to the stack",
+      "TooltipPlayer": "Click: show rules · Drag: move · Double-click: back to the stack",
+      "SetTerrain": "Terrain",
+      "SetCondition": "Effects",
+      "SetTime": "Time of day",
+      "SetEnv": "Environment",
+      "SetChallenge": "Challenges"
+    },
+    "Settings": {
+      "autoDamage": {
+        "Name": "Weather in damage rolls",
+        "Hint": "Takes over the move card's damage roll: extra dice, damage reduction and special rules (e.g. Strong Winds) are included. Other modules can hook in here later."
+      },
+      "autoMoveFail": {
+        "Name": "Moves fail / are blocked",
+        "Hint": "Water in Desolate Sun and Fire in Typhoon fail; on Psychic Terrain reactions are blocked for grounded Pokémon."
+      },
+      "failConsumesAction": {
+        "Name": "Failing costs an action",
+        "Hint": "A move that fails due to weather counts as used (only with the system's combat resource automation)."
+      },
+      "autoStats": {
+        "Name": "Stats from weather & effects",
+        "Hint": "Weather bonuses (Rock/Sandstorm, Ice/Snow), Wonder Room, Tailwind and the Gravity penalty – applies to tokens in the scene."
+      },
+      "autoAilments": {
+        "Name": "Weather & terrain status protection",
+        "Hint": "Prevents e.g. Frozen in Sun, Burn 2/3 in Rain, Sleep on Electric Terrain and all conditions on Misty Terrain. Cures on activating Misty and Electric Terrain. Mist prevents stats from being lowered."
+      },
+      "autoChance": {
+        "Name": "Weather chance dice",
+        "Hint": "+1 chance die for Frozen in Snow and Hail."
+      },
+      "autoEndOfRound": {
+        "Name": "End-of-round effects",
+        "Hint": "Sandstorm and Hail: damage card. Grassy Terrain: healing card."
+      },
+      "autoStartOfRound": {
+        "Name": "Start-of-round checks",
+        "Hint": "Desolate Sun, Typhoon, Strong Winds: chat card with check buttons for affected Pokémon."
+      },
+      "affectTrainers": {
+        "Name": "Trainers are affected",
+        "Hint": "Includes trainers in combat in round damage and checks."
+      },
+      "minDamageAfterReduction": {
+        "Name": "Minimum damage after weather reduction",
+        "Hint": "What's left when e.g. Rain reduces a Fire move's damage.",
+        "Zero": "0 (rules as written)",
+        "One": "1 (hits always deal damage)"
+      },
+      "defaultDuration": {
+        "Name": "Default weather duration",
+        "Hint": "Preset in rounds in the weather window (0 = unlimited)."
+      },
+      "announce": {
+        "Name": "Weather changes in chat",
+        "Hint": "Posts a weather card when the weather changes."
+      },
+      "coreVisuals": {
+        "Name": "Use Foundry weather effects",
+        "Hint": "Also sets the scene's weather effect (rain, snow …). Ending the weather restores the previous effect."
+      },
+      "tintOverlay": {
+        "Name": "Weather colour filter",
+        "Hint": "A light colour wash over the battlefield matching the weather (only for you)."
+      },
+      "showBadge": {
+        "Name": "Weather/terrain display",
+        "Hint": "Shows weather and terrain as badges above the battlefield (only for you)."
+      },
+      "terrainDuration": {
+        "Name": "Default terrain duration",
+        "Hint": "Preset in rounds in the terrain window (rules: 4, 0 = unlimited)."
+      },
+      "hudAnchor": {
+        "Name": "Weather/terrain display position",
+        "Hint": "Base position of the stack for everyone. Each badge can also be dragged away individually (per player); double-click sends it back to the stack.",
+        "topRight": "Top right (follows the sidebar)",
+        "belowCarousel": "Top centre, below the Carousel Tracker",
+        "topLeft": "Top left",
+        "bottomRight": "Bottom right (follows the sidebar)",
+        "topCenter": "Top centre",
+        "bottomLeft": "Bottom left (above the player list)"
+      },
+      "autoHazards": {
+        "Name": "Trigger entry hazards",
+        "Hint": "Anyone joining a running combat triggers the hazards on their side (chat card with buttons)."
+      },
+      "jumpMoves": {
+        "Name": "Jumping/flying moves (Gravity)",
+        "Hint": "Comma-separated move names that get an extra Low Accuracy 2 under Gravity."
+      },
+      "moveButtons": {
+        "Name": "Buttons in move cards",
+        "Hint": "Moves that trigger weather, terrain or field effects get an activate button in their chat card. Player clicks are carried out by the GM automatically."
+      },
+      "moveWeatherDuration": {
+        "Name": "Duration of weather from moves",
+        "Hint": "Rounds when the move itself doesn't specify a duration (0 = unlimited)."
+      },
+      "tintAnimation": {
+        "Name": "Animate colour filter",
+        "Hint": "Lets the colour filters pulse gently (Electric Terrain, Misty Terrain, Desolate Sun …). Off = calm, still colour wash (only for you)."
+      },
+      "timeDarkness": {
+        "Name": "Time of day: adjust scene darkness",
+        "Hint": "Default in the time-of-day window. Sets the scene darkness according to the time of day."
+      },
+      "darknessMorning": {
+        "Name": "Darkness in the morning",
+        "Hint": "0 = broad daylight, 1 = completely dark."
+      },
+      "darknessDay": {
+        "Name": "Darkness during the day",
+        "Hint": "0 = broad daylight, 1 = completely dark."
+      },
+      "darknessEvening": {
+        "Name": "Darkness in the evening",
+        "Hint": "0 = broad daylight, 1 = completely dark."
+      },
+      "darknessNight": {
+        "Name": "Darkness at night",
+        "Hint": "0 = broad daylight, 1 = completely dark."
+      },
+      "darknessAnimation": {
+        "Name": "Darkness transition (seconds)",
+        "Hint": "How long the scene darkness change takes (0 = instant)."
+      },
+      "nightEndsSun": {
+        "Name": "Night ends Sunny",
+        "Hint": "When night falls, Sunny weather ends automatically (unless set by Max Flare or forced by the GM). Sunny Day fails at night."
+      },
+      "nightAccuracy": {
+        "Name": "Darkness: accuracy penalty at night",
+        "Hint": "At night, moves targeting foes get an extra Low Accuracy 1 (environmental challenge “Darkness” from the rulebook)."
+      },
+      "indoorEndsWeather": {
+        "Name": "Indoors ends weather",
+        "Hint": "When the environment switches to Cave or Building, weather that by the rules can't be active indoors ends. Moves like Rain Dance fail there."
+      },
+      "challengeBlocks": {
+        "Name": "Challenges: block evasion/clash",
+        "Hint": "Lovely Flowers and Final Destination block the evade and clash buttons in the chat."
+      },
+      "underwaterStart": {
+        "Name": "Underwater: starting difficulty",
+        "Hint": "Successes needed in the first round. Then +2 per round (rulebook)."
+      },
+      "showEmptyBadges": {
+        "Name": "Show empty badges (GM)",
+        "Hint": "Also shows badges without an active effect (faded) so you can set them with a click. Players never see empty badges."
+      }
+    },
+    "Terrain": {
+      "none": "No terrain",
+      "electric": {
+        "Name": "Electric Terrain",
+        "Flavor": "The battlefield is electrified – no one can relax around the sparks and live current.",
+        "Rules": {
+          "dice": "Physical and Special Electric-type moves add 1 extra die to their damage pool.",
+          "sleep": "Pokémon without immunity to Ground are cured of Sleep and can't fall asleep while it lasts.",
+          "duration": "Affects the whole battlefield. Duration: 4 rounds."
+        }
+      },
+      "grassy": {
+        "Name": "Grassy Terrain",
+        "Flavor": "A patch of grass grows around the user; through it, nature grants many blessings.",
+        "Rules": {
+          "side": "Only affects the user's side of the field.",
+          "dice": "Physical and Special Grass-type moves add 1 extra die to their damage pool.",
+          "heal": "Everyone on the user's side heals 1 HP at the end of each round.",
+          "will": "Spend 1 Will Point to activate.",
+          "duration": "Duration: 4 rounds."
+        }
+      },
+      "misty": {
+        "Name": "Misty Terrain",
+        "Flavor": "A protective, soothing pink mist shrouds the battlefield, calming even the fiercest beasts.",
+        "Rules": {
+          "cure": "All status ailments and conditions are cured.",
+          "block": "No new ones can be inflicted while it lasts.",
+          "dragon": "Physical and Special Dragon-type moves have Power 0.",
+          "duration": "Affects the whole battlefield. Duration: 4 rounds."
+        }
+      },
+      "psychic": {
+        "Name": "Psychic Terrain",
+        "Flavor": "Psychic waves radiate through the arena. The buzz in everyone's head makes every task take longer than it should.",
+        "Rules": {
+          "dice": "Physical and Special Psychic-type moves add 1 extra die to their damage pool.",
+          "reaction": "Pokémon without immunity to Ground can't use moves with Reaction or Late Reaction.",
+          "duration": "Affects the whole battlefield. Duration: 4 rounds."
+        }
+      }
+    },
+    "Side": {
+      "1": "Allies",
+      "0": "Neutral",
+      "-1": "Foes",
+      "-2": "Secret",
+      "all": "Whole field"
+    },
+    "Condition": {
+      "none": "No effect",
+      "Group": {
+        "battlefield": "Whole battlefield",
+        "side": "User's side",
+        "hazard": "Entry hazards (foe's side)",
+        "challenge": "Environmental challenges"
+      },
+      "gravity": {
+        "Name": "Gravity",
+        "Flavor": "An invisible force pulls everyone to the floor and keeps them from taking off.",
+        "Rules": {
+          "ground": "No one on the field is immune to Ground-type moves – everyone counts as grounded.",
+          "jump": "Moves that require jumping or flying get an extra “Low Accuracy 2”.",
+          "duration": "Affects the whole battlefield. Duration: 4 rounds."
+        }
+      },
+      "ionDeluge": {
+        "Name": "Ion Deluge",
+        "Flavor": "The user electrifies every particle in the environment with shocking results!",
+        "Rules": {
+          "convert": "Damage from Normal-type moves counts as Electric-type.",
+          "duration": "Affects the whole battlefield. Duration: whole scene."
+        }
+      },
+      "mudSport": {
+        "Name": "Mud Sport",
+        "Flavor": "The user covers the whole field with mud. Electricity can't flow properly, so Electric attacks are severely impaired.",
+        "Rules": {
+          "power": "Physical and Special Electric-type moves have Power 0.",
+          "se": "Pokémon weak to Electric won't take super-effective damage from them.",
+          "duration": "Affects the whole battlefield. Duration: 4 rounds."
+        }
+      },
+      "waterSport": {
+        "Name": "Water Sport",
+        "Flavor": "A single drop can't put out a raging fire – but what is the ocean but a collection of drops?",
+        "Rules": {
+          "power": "Physical and Special Fire-type moves have Power 0.",
+          "se": "Pokémon weak to Fire won't take super-effective damage from them.",
+          "duration": "Affects the whole battlefield. Duration: 4 rounds."
+        }
+      },
+      "trickRoom": {
+        "Name": "Trick Room",
+        "Flavor": "Reality inside the battlefield is distorted; time flows differently for everyone. Those who don't rush adapt more easily.",
+        "Rules": {
+          "order": "The order of initiative is inverted.",
+          "duration": "Affects the whole battlefield. Duration: 4 rounds."
+        }
+      },
+      "wonderRoom": {
+        "Name": "Wonder Room",
+        "Flavor": "The battlefield puts the mind to the test. A resilient mind makes a resilient body – a weak mind, a frail one.",
+        "Rules": {
+          "swap": "Everyone's Defense and Special Defense are calculated with Insight instead of Vitality.",
+          "optional": "If the optional rule “Insight as Sp. Defense” is used, the calculations are swapped.",
+          "duration": "Affects the whole battlefield. Duration: 4 rounds."
+        }
+      },
+      "reflect": {
+        "Name": "Reflect",
+        "Flavor": "An ethereal mirror-like wall cuts the battlefield in half, bouncing back the impact of most blows.",
+        "Rules": {
+          "field": "Force field against physical damage: damage −1 (down to 0).",
+          "duration": "User's side. Duration: 4 rounds."
+        }
+      },
+      "lightScreen": {
+        "Name": "Light Screen",
+        "Flavor": "A barrier of light covers half of the battlefield; all energy trying to pass dissolves as it crosses.",
+        "Rules": {
+          "field": "Force field against special damage: damage −1 (down to 0).",
+          "duration": "User's side. Duration: 4 rounds."
+        }
+      },
+      "auroraVeil": {
+        "Name": "Aurora Veil",
+        "Flavor": "If the weather is cold enough, beautiful aurora lights cover half of the battlefield, deflecting attacks.",
+        "Rules": {
+          "field": "Force field against physical and special damage: damage −1 (down to 0).",
+          "weather": "Fails unless Hail or Snow is active. Lasts 4 rounds even if the weather ends earlier.",
+          "duration": "User's side. Duration: 4 rounds."
+        }
+      },
+      "safeguard": {
+        "Name": "Safeguard",
+        "Flavor": "A force field covers half of the battlefield and filters out all impurities and ill intentions from the other side.",
+        "Rules": {
+          "immune": "Everyone on that side is immune to all status ailments and conditions.",
+          "remain": "Ailments and conditions inflicted earlier remain.",
+          "duration": "User's side. Duration: 4 rounds."
+        }
+      },
+      "tailwind": {
+        "Name": "Tailwind",
+        "Flavor": "Flying Pokémon know best how to use the wind in their favor. Let its draft carry you to victory.",
+        "Rules": {
+          "dex": "Everyone on the user's side gains +2 Dexterity.",
+          "duration": "User's side. Wind move. Duration: 4 rounds."
+        }
+      },
+      "spikes": {
+        "Name": "Spikes",
+        "Flavor": "Sharp, pointy spikes are scattered around – watch your step or they'll dig into your feet.",
+        "Rules": {
+          "hazard": "Entry hazard on the foe's side.",
+          "effect": "Pokémon entering the battle take 1 typeless damage.",
+          "stack": "Does not stack.",
+          "ground": "Pokémon immune to Ground-type moves are not affected."
+        }
+      },
+      "stealthRock": {
+        "Name": "Stealth Rock",
+        "Flavor": "A hidden trap of sharp rocks launches at the victim before they realize what happened.",
+        "Rules": {
+          "hazard": "Entry hazard on the foe's side.",
+          "effect": "Pokémon entering the battle take 1 Rock-type damage.",
+          "stack": "Does not stack."
+        }
+      },
+      "stickyWeb": {
+        "Name": "Sticky Web",
+        "Flavor": "A sticky web covers the arena; newly arrived foes have trouble moving with ease.",
+        "Rules": {
+          "hazard": "Entry hazard on the foe's side.",
+          "effect": "Foes entering the battlefield lose 1 Dexterity.",
+          "ground": "Pokémon immune to Ground are not affected."
+        }
+      },
+      "toxicSpikes": {
+        "Name": "Toxic Spikes",
+        "Flavor": "Tiny venom-drenched spikes lie in wait. The battle hasn't begun and the foes are already defeated.",
+        "Rules": {
+          "hazard": "Entry hazard on the foe's side.",
+          "effect": "Foes entering the battlefield become Poisoned. Roll 1 chance die – on a success they're Badly Poisoned instead.",
+          "ground": "Pokémon immune to Ground-type moves are not affected."
+        }
+      },
+      "mist": {
+        "Name": "Mist",
+        "Flavor": "A thick layer of mist cloaks a pack of Pokémon – anyone trying to trick and weaken them has to find them first.",
+        "Rules": {
+          "block": "Targets cannot have their Attributes or Traits reduced.",
+          "remain": "Previously reduced Attributes and Traits remain.",
+          "duration": "User and allies (handled as the user's side). Duration: 4 rounds."
+        }
+      },
+      "luckyChant": {
+        "Name": "Lucky Chant",
+        "Flavor": "An ancient chant of good fortune shrouds the user's side – well-aimed blows simply glance off.",
+        "Rules": {
+          "crit": "Pokémon on the user's side can't be dealt Critical Hits. A Critical Hit against them counts as a regular hit.",
+          "duration": "User's side. Duration: 4 rounds.",
+          "reroll": "On every roll, 1 die that isn't a success may be rerolled for free (entered automatically as a reroll in the roll dialog)."
+        }
+      },
+      "fogDarkness": {
+        "Name": "Fog/Darkness",
+        "Flavor": "Reduced visibility – you can barely make out where the foe is.",
+        "Rules": {
+          "accuracy": "All moves targeting foes get an extra Low Accuracy 1 (not in addition to night darkness)."
+        }
+      },
+      "underwater": {
+        "Name": "Underwater",
+        "Flavor": "A race against time – sooner or later everyone runs out of air.",
+        "Rules": {
+          "breath": "At the end of the round, everyone except Water types – trainers included – rolls Vitality to hold their breath. Difficulty increases by 2 each round.",
+          "faint": "Those who fail faint."
+        }
+      },
+      "onFire": {
+        "Name": "On Fire!",
+        "Flavor": "Dangerous flames blaze all over the battlefield.",
+        "Rules": {
+          "burn": "At the end of each round: 3 chance dice per combatant to inflict a 2nd degree Burn."
+        }
+      },
+      "muddy": {
+        "Name": "Muddy",
+        "Flavor": "Difficult terrain – every step sticks in the mud.",
+        "Rules": {
+          "dex": "All Pokémon on the ground have −1 Dexterity.",
+          "blocked": "Pokémon on the ground are Blocked (handle manually)."
+        }
+      },
+      "electricPoles": {
+        "Name": "Electric Poles",
+        "Flavor": "Type-boosting elements: electricity crackles everywhere.",
+        "Rules": {
+          "dice": "Electric-type moves add 1 extra die to their damage pool."
+        }
+      },
+      "lovelyFlowers": {
+        "Name": "Lovely Flowers",
+        "Flavor": "Relaxing effects: a delicious aroma fills the field, preventing evasion and reducing aggression.",
+        "Rules": {
+          "damage": "All damage pools get −2 dice.",
+          "evasion": "Evasion is not possible."
+        }
+      },
+      "cemetery": {
+        "Name": "Pkmn Cemetery",
+        "Flavor": "A frightening place.",
+        "Rules": {
+          "intimidate": "+2 dice on all rolls involving Intimidate.",
+          "runAway": "Non-Ghost Pokémon get the ability “Run Away” (handle manually)."
+        }
+      },
+      "sewer": {
+        "Name": "Sewer/Dumpster",
+        "Flavor": "Unsanitary conditions – the battlefield is knee-deep in filth.",
+        "Rules": {
+          "poison": "At the end of each round: 3 chance dice per combatant to inflict Poison."
+        }
+      },
+      "minefield": {
+        "Name": "Minefield",
+        "Flavor": "Hidden traps – watch your step.",
+        "Rules": {
+          "mines": "All Pokémon entering the field take 1 typeless damage."
+        }
+      },
+      "jungle": {
+        "Name": "Deep in the Jungle",
+        "Flavor": "Added camouflage: lush foliage covers the battlefield.",
+        "Rules": {
+          "skills": "+2 dice on all rolls involving Stealth and Nature."
+        }
+      },
+      "healingPits": {
+        "Name": "Healing Pits",
+        "Flavor": "HP-restoring sources: some areas restore HP to those who spend their action to touch them.",
+        "Rules": {
+          "heal": "Spending an action to touch one heals 1 HP. The area is depleted afterwards (manage manually)."
+        }
+      },
+      "highPoles": {
+        "Name": "High Poles",
+        "Flavor": "Risk of falling: the battle takes place on tall, narrow poles.",
+        "Rules": {
+          "balance": "At the end of the round, everyone except Flying types rolls Dexterity + Athletic to keep their balance. 2 damage on a fail."
+        }
+      },
+      "tornWorld": {
+        "Name": "Torn World",
+        "Flavor": "Distorted space: the laws of physics have abandoned the battlefield.",
+        "Rules": {
+          "targets": "Every move's target is changed at random (decide manually or by die roll)."
+        }
+      },
+      "sprinklers": {
+        "Name": "Sprinklers",
+        "Flavor": "Type-changing effects: active sprinklers soak everyone on the field.",
+        "Rules": {
+          "type": "Every Pokémon's type becomes Water (only while the challenge is active).",
+          "duration": "Duration: whole scene."
+        }
+      },
+      "finalDestination": {
+        "Name": "Final Destination",
+        "Flavor": "Power test: raw power only.",
+        "Rules": {
+          "items": "No items (handle manually).",
+          "evasion": "No Evasion, no Clash."
+        }
+      }
+    },
+    "Hazard": {
+      "Title": "{name} enters the battlefield",
+      "NotAffected": "not affected",
+      "TypeImmune": "immune by type",
+      "Damage": "{n} {type} damage",
+      "Stat": "{stat} {n}",
+      "Apply": "Apply",
+      "Ailment": "Poisoned ({n} chance die for Badly Poisoned)",
+      "Roll": "Roll & apply",
+      "StatLimit": "That stat can't drop any further.",
+      "StatApplied": "{name}: {stat} {n}.",
+      "ChanceFlavor": "{name}: chance to badly poison",
+      "ChanceHit": "Badly poisoned!",
+      "ChanceMiss": "Only poisoned.",
+      "AlreadyHas": "Already has that condition.",
+      "AilmentApplied": "{name} is now {ailment}."
+    },
+    "MoveField": {
+      "Verb": {
+        "weather": "Activate weather",
+        "terrain": "Activate terrain",
+        "condition": "Activate effect"
+      },
+      "Blocked": "{move}: {name} can't be activated – the current weather can't be displaced.",
+      "NeedsWeather": "{move}: {name} fails – there's neither Hail nor Snow.",
+      "SheetTitle": "Weather & terrain",
+      "SheetSets": "Move activates",
+      "SheetDuration": "Duration in rounds",
+      "SheetHint": "Adds a button to the move's chat card. “Automatic” recognises known moves by name; assign here for custom or translated names (e.g. Max Moves). Empty duration = default.",
+      "Auto": "Automatic: {name}",
+      "AutoNone": "Automatic (nothing recognised)",
+      "None": "Nothing (not even automatic)",
+      "Group": {
+        "weather": "Weather",
+        "terrain": "Terrain",
+        "condition": "Field effect"
+      },
+      "Night": "{move}: {name} fails – it's night.",
+      "Indoor": "{move}: {name} fails – that's not possible in here."
+    },
+    "Lucky": {
+      "Hint": "{name}: +{n} reroll added"
+    },
+    "Time": {
+      "none": "No time of day",
+      "morning": {
+        "Name": "Morning",
+        "Flavor": "The first rays of sunlight creep over the horizon, dew still clings to the grass.",
+        "Rules": {
+          "light": "Scene darkness slightly dimmed (adjustable in the settings).",
+          "evo": "Transition time – does not count as night."
+        }
+      },
+      "day": {
+        "Name": "Day",
+        "Flavor": "Bright daylight – most Pokémon are out and about.",
+        "Rules": {
+          "light": "Full daylight, no extra darkness.",
+          "sun": "Sunny weather can be activated."
+        }
+      },
+      "evening": {
+        "Name": "Evening",
+        "Flavor": "The sun sinks glowing below the horizon and the shadows grow longer.",
+        "Rules": {
+          "light": "Scene darkness clearly dimmed (adjustable in the settings).",
+          "evo": "Transition time – does not count as night."
+        }
+      },
+      "night": {
+        "Name": "Night",
+        "Flavor": "Darkness lies over the land. Ghost and Dark types become active, and not everything that rustles is harmless.",
+        "Rules": {
+          "light": "The scene is darkened heavily (adjustable in the settings).",
+          "sun": "Sunny weather can't be active – when night falls, it ends. Exception: Max Flare.",
+          "dusk": "Dusk Ball: +5 seal potency.",
+          "dark": "Optional (setting): moves targeting foes get an extra Low Accuracy 1 (environmental challenge “Darkness”)."
+        }
+      }
+    },
+    "Env": {
+      "none": "No environment",
+      "Rules": {
+        "mild": "Environment – homebrew, no rule effects. Helps with descriptions and encounters.",
+        "indoor": "Indoors: Sunny, Rain, Sandstorm and Hail can't be active here (rulebook), nor can Overcast, Drizzle, Breeze and Snowfall."
+      },
+      "meadow": {
+        "Name": "Meadow",
+        "Flavor": "Tall grass sways in the wind, everything hums and chirps.",
+        "Habitat": "Classic territory for Normal, Grass and Bug types. Wander through the tall grass and you rarely stay alone."
+      },
+      "forest": {
+        "Name": "Forest",
+        "Flavor": "A dense canopy, muted light and the smell of moss and damp earth.",
+        "Habitat": "Home to many Bug, Grass and Flying types. Shy Pokémon like to hide in the undergrowth."
+      },
+      "mountain": {
+        "Name": "Mountains & Cliffs",
+        "Flavor": "Rugged rock walls, narrow paths and a drop just waiting for a misstep.",
+        "Habitat": "Rock, Ground, Fighting and Flying types feel at home here. Anyone not sure-footed should be careful."
+      },
+      "snowfield": {
+        "Name": "Snowfield",
+        "Flavor": "White as far as the eye can see. Every step crunches, your breath freezes in the air.",
+        "Habitat": "Ice types are in their element here; others prefer to stay somewhere warm."
+      },
+      "swamp": {
+        "Name": "Swamp",
+        "Flavor": "Mud sucks at your feet, mist hangs over murky water, and something bubbles somewhere.",
+        "Habitat": "Poison, Water and Ground types love the damp terrain. Careful where you step – not all ground will hold."
+      },
+      "desert": {
+        "Name": "Desert",
+        "Flavor": "Shimmering heat over endless dunes. Water is more precious than gold here.",
+        "Habitat": "Ground, Rock and Fire types are used to the heat. For everyone else, a day here is a strain."
+      },
+      "beach": {
+        "Name": "Beach & Coast",
+        "Flavor": "Salty air, rushing waves and warm sand between your toes.",
+        "Habitat": "Water and Flying types gather along the coast; Ground types like to hide in the sand."
+      },
+      "water": {
+        "Name": "Open Water",
+        "Flavor": "Nothing but water all around – a lake, a river or the open sea.",
+        "Habitat": "Water-type territory. Anyone who can't swim or fly needs a boat or a Pokémon that can Surf."
+      },
+      "volcano": {
+        "Name": "Volcanic Area",
+        "Flavor": "Sulphur fumes rise from cracks in the ground, the air shimmers with heat.",
+        "Habitat": "Fire and Rock types feel at home here. Without protection it's dangerous for people."
+      },
+      "city": {
+        "Name": "City",
+        "Flavor": "Streets, lanterns, crowds – and Pokémon that have grown used to life between the houses.",
+        "Habitat": "Normal, Poison, Electric and Dark types do well in cities, often in alleys and on rooftops."
+      },
+      "cave": {
+        "Name": "Cave",
+        "Flavor": "Cold stone, dripping water and darkness that swallows every sound.",
+        "Habitat": "Rock, Ground and Ghost types, Zubat and friends live here. Without light you won't get far."
+      },
+      "building": {
+        "Name": "Building",
+        "Flavor": "Walls, a roof and artificial light – indoors, sheltered from any weather.",
+        "Habitat": "Halls, gyms, labs or ruins. Wild Pokémon are rarer here, trainers all the more common."
+      }
+    },
+    "Challenge": {
+      "SkillHint": "{name}: +{n} dice added",
+      "Miss": "no hit",
+      "ApplyAilment": "Apply {ailment}",
+      "EndTitle": "End of round: {name}",
+      "ChanceText": "{n} chance dice per combatant – a 6 means {ailment}.",
+      "Roll": "Roll",
+      "BreathText": "Round {round} underwater: Vitality with {s} success(es) to hold your breath.",
+      "BalanceText": "Keep your balance: {s} success(es) needed, otherwise {n} damage.",
+      "Pool": "Dice pool: {pool}",
+      "CheckFlavor": "{name} ({s} success(es) needed)",
+      "Passed": "{name} makes it!",
+      "Faints": "{name} runs out of air – fainted!",
+      "ApplyFaint": "Make faint",
+      "Falls": "{name} loses their balance and takes {n} damage."
+    },
+    "Hub": {
+      "Title": "Weather & terrain",
+      "Open": "Overview",
+      "Rules": "Active rules",
+      "ResetHud": "Reset display positions",
+      "None": "– nothing active –"
+    }
+  }
+}

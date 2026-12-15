@@ -1,0 +1,63 @@
+<div class="pkf-picker-body">
+  <div class="pkf-picker-status">
+    <span>{{localize "PKF.Picker.Scene"}}: <b>{{sceneName}}</b></span>
+  </div>
+
+  {{#if hasRows}}
+  <section class="pkf-active-list">
+    <h4>{{localize "PKF.Picker.ActiveConditions"}}</h4>
+    <ul>
+      {{#each rows}}
+      <li data-key="{{key}}" style="{{style}}">
+        <span class="pkf-mini-medal"><i class="{{icon}}"></i></span>
+        <span class="pkf-active-name">{{name}}</span>
+        <span class="pkf-side-tag" style="--pkf-side:{{sideColor}}">{{side}}</span>
+        <span class="pkf-active-rem">{{remaining}}</span>
+        <button type="button" class="pkf-icon-btn" data-action="remove" title="{{localize "PKF.Picker.Remove"}}"><i class="fa-solid fa-xmark"></i></button>
+      </li>
+      {{/each}}
+    </ul>
+    {{#if hasHazards}}
+    <button type="button" class="pkf-trigger" data-action="trigger"><i class="fa-solid fa-triangle-exclamation"></i> {{localize "PKF.Picker.TriggerHazards"}}</button>
+    {{/if}}
+  </section>
+  {{/if}}
+
+  {{#if isChallenge}}<p class="pkf-picker-hint">{{localize "PKF.Picker.ChallengeHint"}}</p>{{/if}}
+
+  <div class="pkf-picker-options">
+    {{#unless noSide}}
+    <label>{{localize "PKF.Picker.UserSide"}}
+      <select name="side">
+        {{#each sides}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+      </select>
+      <small>{{localize "PKF.Picker.UserSideHint"}}</small>
+    </label>
+    {{/unless}}
+    <label>{{localize "PKF.Picker.Duration"}}
+      <input type="number" name="duration" min="0" step="1" placeholder="{{localize "PKF.Picker.DurationDefault"}}"/>
+      <small>{{localize "PKF.Picker.DurationConditionHint"}}</small>
+    </label>
+  </div>
+
+  {{#each groups}}
+  <h4 class="pkf-group-title">{{label}}</h4>
+  <div class="pkf-grid">
+    {{#each tiles}}
+    <article class="pkf-tile {{#if active}}active{{/if}}" style="{{style}}" data-id="{{id}}">
+      <button type="button" class="pkf-tile-main" data-action="choose">
+        <span class="pkf-medal"><i class="{{icon}}"></i></span>
+        <span class="pkf-tile-text">
+          <span class="pkf-tile-name">{{name}}
+            {{#if needsWeather}}<i class="fa-solid fa-snowflake pkf-lock" title="{{localize "PKF.Picker.NeedsWeatherHint"}}"></i>{{/if}}
+          </span>
+          <span class="pkf-tile-flavor">{{flavor}}</span>
+          {{#if marks.length}}<span class="pkf-marks">{{#each marks}}<span class="pkf-side-tag" style="--pkf-side:{{color}}">{{label}}</span>{{/each}}</span>{{/if}}
+        </span>
+      </button>
+      <button type="button" class="pkf-tile-info" data-action="info" title="{{localize "PKF.Picker.ShowRules"}}"><i class="fa-solid fa-book-open"></i></button>
+    </article>
+    {{/each}}
+  </div>
+  {{/each}}
+</div>

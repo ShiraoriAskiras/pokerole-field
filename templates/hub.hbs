@@ -1,0 +1,21 @@
+<div class="pkf-hub-body">
+  <div class="pkf-picker-status">
+    <span>{{localize "PKF.Picker.Scene"}}: <b>{{sceneName}}</b></span>
+  </div>
+  <div class="pkf-hub-grid">
+    {{#each slots}}
+    <button type="button" class="pkf-hub-tile {{#unless active}}empty{{/unless}}" data-action="open" data-kind="{{kind}}" style="{{style}}">
+      <span class="pkf-medal"><i class="{{icon}}"></i></span>
+      <span class="pkf-hub-text">
+        <span class="pkf-hub-title">{{title}}</span>
+        <span class="pkf-hub-state">{{state}}</span>
+      </span>
+      <i class="fa-solid fa-chevron-right pkf-hub-go"></i>
+    </button>
+    {{/each}}
+  </div>
+  <footer class="pkf-picker-footer">
+    <button type="button" data-action="rules"><i class="fa-solid fa-book-open"></i> {{localize "PKF.Hub.Rules"}}</button>
+    <button type="button" data-action="resetHud"><i class="fa-solid fa-arrows-to-dot"></i> {{localize "PKF.Hub.ResetHud"}}</button>
+  </footer>
+</div>

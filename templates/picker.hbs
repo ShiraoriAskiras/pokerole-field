@@ -1,0 +1,69 @@
+<div class="pkf-picker-body">
+  <div class="pkf-picker-status">
+    <span>{{localize "PKF.Picker.Scene"}}: <b>{{sceneName}}</b></span>
+    <span>{{localize "PKF.Picker.Current"}}: <b>{{current}}</b>{{#if currentSide}} · {{currentSide}}{{/if}}{{#if remaining}} ({{localize "PKF.Picker.RoundsLeft"}}: {{remaining}}){{/if}}</span>
+  </div>
+
+  {{#if isTerrain}}<p class="pkf-picker-hint">{{localize "PKF.Picker.TerrainHint"}}</p>{{/if}}
+
+  {{#each groups}}
+  {{#if label}}<h4 class="pkf-group-title">{{label}}</h4>{{/if}}
+  {{#if hint}}<p class="pkf-picker-hint">{{hint}}</p>{{/if}}
+  <div class="pkf-grid">
+    {{#each tiles}}
+    <article class="pkf-tile {{#if active}}active{{/if}} {{#if locked}}locked{{/if}}" style="{{style}}" data-id="{{id}}">
+      <button type="button" class="pkf-tile-main" data-action="choose" {{#if active}}aria-current="true"{{/if}}>
+        <span class="pkf-medal"><i class="{{icon}}"></i></span>
+        <span class="pkf-tile-text">
+          <span class="pkf-tile-name">{{name}}
+            {{#if special}}{{#if indoor}}<i class="fa-solid fa-house pkf-lock" title="{{localize "PKF.Picker.GroupIndoorHint"}}"></i>{{else}}<i class="fa-solid fa-lock pkf-lock" title="{{localize "PKF.Picker.SpecialHint"}}"></i>{{/if}}{{/if}}
+            {{#if sideBound}}<i class="fa-solid fa-flag pkf-lock" title="{{localize "PKF.Picker.SideHint"}}"></i>{{/if}}
+          </span>
+          <span class="pkf-tile-flavor">{{flavor}}</span>
+        </span>
+      </button>
+      <button type="button" class="pkf-tile-info" data-action="info" title="{{localize "PKF.Picker.ShowRules"}}"><i class="fa-solid fa-book-open"></i></button>
+    </article>
+    {{/each}}
+  </div>
+  {{/each}}
+
+  {{#if isTime}}<p class="pkf-picker-hint">{{localize "PKF.Picker.TimeHint"}}</p>{{/if}}
+
+  <div class="pkf-picker-options">
+    {{#if noDuration}}
+    {{#if isTime}}
+    <label class="pkf-check">
+      <span><input type="checkbox" name="darkness" {{#if timeDarkness}}checked{{/if}}/> {{localize "PKF.Picker.Darkness"}}</span>
+      <small>{{localize "PKF.Picker.DarknessHint"}}</small>
+    </label>
+    {{/if}}
+    {{else}}
+    <label>{{localize "PKF.Picker.Duration"}}
+      <input type="number" name="duration" min="0" step="1" value="{{defaultDuration}}"/>
+      <small>{{localize "PKF.Picker.DurationHint"}}</small>
+    </label>
+    {{/if}}
+    {{#if isWeather}}{{#if coreVisuals}}
+    <label>{{localize "PKF.Picker.Visual"}}
+      <select name="visual">
+        {{#each visuals}}<option value="{{value}}">{{label}}</option>{{/each}}
+      </select>
+    </label>
+    {{/if}}{{/if}}
+    {{#if isTerrain}}
+    <label>{{localize "PKF.Picker.Side"}}
+      <select name="side">
+        {{#each sides}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+      </select>
+      <small>{{localize "PKF.Picker.SideHint"}}</small>
+    </label>
+    {{/if}}
+  </div>
+
+  <footer class="pkf-picker-footer">
+    <button type="button" data-action="clear" {{#unless hasField}}disabled{{/unless}}>
+      <i class="fa-solid fa-ban"></i> {{clearLabel}}
+    </button>
+  </footer>
+</div>

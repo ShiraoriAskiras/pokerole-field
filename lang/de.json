@@ -1,0 +1,976 @@
+{
+  "PKF": {
+    "Weather": {
+      "none": "Kein Wetter",
+      "sunny": {
+        "Name": "Sonnig",
+        "Flavor": "Grelles Sonnenlicht erfüllt die Gegend. Es ist heiß, du bist durstig und müde.",
+        "Habitat": "Natürlich in Ebenen, tropischen Gebieten und Halbwüsten. Wilde Pokémon suchen Schatten oder Wasser, um sich abzukühlen.",
+        "Rules": {
+          "dice": "Feuer-Attacken erhalten +1 Würfel auf ihren Schadenspool.",
+          "reduce": "Der Gesamtschaden von Wasser-Attacken sinkt um 1.",
+          "limit": "Kann nicht nachts oder an Orten ohne Sonnenlicht aktiv sein.",
+          "status": "Niemand kann den Status Eingefroren erhalten – es sei denn, er bestand schon vor Beginn des Wetters.",
+          "interact": "Bestimmte Attacken und Fähigkeiten wirken mit diesem Wetter zusammen (z. B. Solarstrahl, Morgengrauen, Chlorophyll, Solarkraft)."
+        }
+      },
+      "rain": {
+        "Name": "Regen",
+        "Flavor": "Ein heftiger Platzregen. Du bist klatschnass, überall stehen tiefe Pfützen und das Vorankommen ist mühsam.",
+        "Habitat": "Häufig in Regenwäldern, an Seeufern und in Sümpfen. Manche wilde Pokémon suchen Schutz, andere genießen den Regen im Freien.",
+        "Rules": {
+          "dice": "Wasser-Attacken erhalten +1 Würfel auf ihren Schadenspool.",
+          "reduce": "Der Gesamtschaden von Feuer-Attacken sinkt um 1.",
+          "limit": "Kann nicht in Innenräumen oder an Orten aktiv sein, die der Regen nicht erreicht.",
+          "status": "Niemand kann Verbrennung 2. oder 3. Grades erhalten – es sei denn, sie bestand schon vor Beginn des Regens.",
+          "interact": "Bestimmte Attacken und Fähigkeiten wirken mit diesem Wetter zusammen (z. B. Donner, Orkan, Wassertempo)."
+        }
+      },
+      "sandstorm": {
+        "Name": "Sandsturm",
+        "Flavor": "Eine dichte braune Wolke aus Sand und Steinchen bedeckt die Gegend. Die Sicht ist schlecht, die scharfen Splitter schmerzen in Augen und auf der Haut.",
+        "Habitat": "Häufig in Wüsten und Dünen. Gesteins-, Boden- und Stahl-Pokémon kümmert das kaum, alle anderen flüchten in Deckung.",
+        "Rules": {
+          "damage": "Alle Pokémon im Kampf, die nicht vom Typ Gestein, Boden oder Stahl sind, erleiden am Rundenende 1 typenlosen Schaden.",
+          "cover": "Eine vollständige Körperbedeckung verhindert den Sandsturm-Schaden.",
+          "stat": "Gesteins-Pokémon im Feld erhalten +1 Spezial-Verteidigung.",
+          "limit": "Kann nicht in Innenräumen oder an Orten aktiv sein, die der Sand nicht erreicht.",
+          "interact": "Bestimmte Attacken und Fähigkeiten wirken mit diesem Wetter zusammen."
+        }
+      },
+      "snow": {
+        "Name": "Schnee",
+        "Flavor": "Alles ist von einer dicken Schicht aus Eis und Schnee bedeckt, ringsum fallen Flocken. Es wäre wunderschön, wenn es nicht so kalt wäre.",
+        "Habitat": "Häufig in hohen Bergen, arktischen Regionen und fast den ganzen Winter über. Wilde Eis-Pokémon blühen auf, die meisten anderen suchen Wärme.",
+        "Rules": {
+          "dice": "Eis-Attacken erhalten +1 Würfel auf ihren Schadenspool.",
+          "stat": "Eis-Pokémon im Feld erhalten +1 Verteidigung.",
+          "chance": "+1 Chance-Würfel auf alle Chance-Würfe, um Eingefroren zuzufügen.",
+          "ice": "Der Eisblock von Eingefroren hat 7 KP und 3 Verteidigung.",
+          "interact": "Bestimmte Attacken und Fähigkeiten wirken mit diesem Wetter zusammen."
+        }
+      },
+      "hail": {
+        "Name": "Hagel",
+        "Flavor": "Regen und schwere, scharfe Eisbrocken prasseln herab – stark genug, um ein Dach einzudellen oder ein Fenster einzuschlagen. Such Schutz!",
+        "Habitat": "In Ebenen und zu bestimmten Jahreszeiten in großer Höhe. Fast jedes Pokémon hasst dieses Wetter, nur Eis-Pokémon halten ihm stand.",
+        "Rules": {
+          "damage": "Alle Pokémon im Kampf, die nicht vom Typ Eis sind, erleiden am Rundenende 1 typenlosen Schaden.",
+          "cover": "Eine vollständige Körperbedeckung verhindert den Hagel-Schaden.",
+          "chance": "+1 Chance-Würfel auf alle Chance-Würfe, um Eingefroren zuzufügen.",
+          "limit": "Kann nicht in Innenräumen oder an Orten aktiv sein, die der Hagel nicht erreicht.",
+          "interact": "Bestimmte Attacken und Fähigkeiten wirken mit diesem Wetter zusammen."
+        }
+      },
+      "desolate": {
+        "Name": "Extreme Sonne",
+        "Flavor": "Extreme Hitze ringsum, sogar Lava – manche Dinge gehen einfach in Flammen auf. Ohne Spezialausrüstung hältst du das nicht aus.",
+        "Habitat": "Nur in völlig ausgedörrten Wüsten und Vulkangebieten. Nur die widerstandsfähigsten wilden Pokémon leben in diesem extremen Wetter.",
+        "Rules": {
+          "dice": "Feuer-Attacken erhalten +2 Würfel auf ihren Schadenspool.",
+          "fail": "Alle Wasser-Attacken schlagen fehl.",
+          "lock": "Solange Extreme Sonne herrscht, kann kein anderes Wetter aktiviert werden. Nur Taifun oder Starke Winde können sie ersetzen.",
+          "status": "Niemand kann den Status Eingefroren erhalten.",
+          "check": "Zu Rundenbeginn muss jedes Pokémon außer Feuer-Pokémon mit Vitalität 4 oder weniger eine Vitalitätsprobe mit 2 Erfolgen bestehen, sonst erleidet es 2 Feuer-Schaden."
+        }
+      },
+      "typhoon": {
+        "Name": "Taifun",
+        "Flavor": "Eine gewaltige Flut setzt alles unter Wasser, und du kämpfst in den brechenden Wellen darum, nicht unterzugehen.",
+        "Habitat": "Im Landesinneren selten, meist nahe am Meer. Nur Wasser-Pokémon halten es aus, alle anderen drohen ins Meer gespült zu werden.",
+        "Rules": {
+          "dice": "Wasser-Attacken erhalten +2 Würfel auf ihren Schadenspool.",
+          "fail": "Alle Feuer-Attacken schlagen fehl.",
+          "lock": "Solange der Taifun tobt, kann kein anderes Wetter aktiviert werden. Nur Extreme Sonne oder Starke Winde können ihn ersetzen.",
+          "status": "Niemand kann eine Verbrennung erhalten, egal welchen Grades.",
+          "check": "Zu Rundenbeginn muss jedes Pokémon außer Wasser-Pokémon mit Vitalität 4 oder weniger eine Vitalitätsprobe mit 2 Erfolgen bestehen, sonst erleidet es 2 Wasser-Schaden."
+        }
+      },
+      "strongWinds": {
+        "Name": "Starke Winde",
+        "Flavor": "Starke Luftströmungen wirbeln alles in die Höhe. Entweder wirst du mitgerissen oder stürzt mit hoher Geschwindigkeit zu Boden.",
+        "Habitat": "Nur in Höhen über 30.000 Fuß (rund 9.000 m). Fliegende und schwebende Pokémon bleiben in der Luft, andere stürzen ab oder prallen gegeneinander.",
+        "Rules": {
+          "dice": "Flug-Attacken erhalten +2 Würfel auf ihren Schadenspool.",
+          "se": "Flug-Pokémon erleiden durch sehr effektive Attacken keinen Zusatzschaden.",
+          "lock": "Solange Starke Winde wehen, kann kein anderes Wetter aktiviert werden. Einmal aktiv, lassen sie sich nicht ersetzen.",
+          "check": "Zu Rundenbeginn muss jedes Pokémon außer Flug-Pokémon und Pokémon mit der Fähigkeit Schwebe mit Geschick 4 oder weniger eine Geschickprobe mit 2 Erfolgen bestehen, sonst erleidet es 2 typenlosen Schaden."
+        }
+      },
+      "overcast": {
+        "Name": "Bewölkt",
+        "Flavor": "Eine geschlossene graue Wolkendecke schluckt das Sonnenlicht. Es ist kühl und still.",
+        "Habitat": "Überall möglich. Wilde Pokémon verhalten sich wie gewohnt – nur die Stimmung ist etwas trüber.",
+        "Rules": {
+          "mild": "Stimmungswetter – keine Regelwirkung. Zählt für Attacken und Fähigkeiten nicht als besonderes Wetter."
+        }
+      },
+      "drizzle": {
+        "Name": "Nieselregen",
+        "Flavor": "Feine Tröpfchen hängen in der Luft. Nicht genug, um richtig nass zu werden – aber genug, um es zu merken.",
+        "Habitat": "Häufig an Küsten, in Wäldern und Bergtälern. Wasser-Pokémon kommen gern heraus, die meisten anderen stört es kaum.",
+        "Rules": {
+          "mild": "Stimmungswetter – keine Regelwirkung. Zählt für Attacken und Fähigkeiten nicht als besonderes Wetter."
+        }
+      },
+      "breeze": {
+        "Name": "Leichte Brise",
+        "Flavor": "Ein angenehmer Wind streicht über das Land, Blätter tanzen durch die Luft.",
+        "Habitat": "Überall im Freien. Flug-Pokémon nutzen die Aufwinde, Pflanzen-Pokémon rascheln mit den Blättern.",
+        "Rules": {
+          "mild": "Stimmungswetter – keine Regelwirkung. Zählt für Attacken und Fähigkeiten nicht als besonderes Wetter."
+        }
+      },
+      "fog": {
+        "Name": "Nebel",
+        "Flavor": "Dichter Nebel liegt über der Gegend. Konturen verschwimmen schon nach wenigen Metern.",
+        "Habitat": "Häufig am frühen Morgen, über Seen und Mooren. Geister-Pokémon fühlen sich hier besonders wohl.",
+        "Rules": {
+          "mild": "Stimmungswetter – keine Regelwirkung. Zählt für Attacken und Fähigkeiten nicht als besonderes Wetter."
+        }
+      },
+      "lightSnow": {
+        "Name": "Leichter Schneefall",
+        "Flavor": "Vereinzelte Flocken schweben vom Himmel und bleiben kaum liegen.",
+        "Habitat": "In kalten Regionen und im Winter. Eis-Pokémon werden munter, andere suchen sich ein warmes Plätzchen.",
+        "Rules": {
+          "mild": "Stimmungswetter – keine Regelwirkung. Zählt für Attacken und Fähigkeiten nicht als besonderes Wetter."
+        }
+      }
+    },
+    "Card": {
+      "Remaining": "noch {n} Rd."
+    },
+    "Chat": {
+      "Speaker": "Wetter",
+      "WeatherEnded": "Das Wetter klart auf – {name} ist vorbei.",
+      "MoveFails": "{move} ({type}) schlägt fehl – {weather} lässt die Attacke verpuffen!",
+      "IceBlock": "{name} ist eingefroren. Im {weather} hat der Eisblock {hp} KP und {def} Verteidigung.",
+      "SpeakerTerrain": "Feld",
+      "TerrainEnded": "Das {name} verschwindet.",
+      "Cured": "{terrain}: Status geheilt",
+      "ReactionBlocked": "{name} kann {move} im Psychofeld nicht einsetzen – Reaktionen sind am Boden gesperrt.",
+      "SpeakerCondition": "Feldwirkung",
+      "ConditionEnded": "{name} endet.",
+      "Raw": "{t}",
+      "SpeakerTime": "Tageszeit",
+      "TimeEnded": "Tageszeit zurückgesetzt ({name}).",
+      "SpeakerEnv": "Umgebung",
+      "EnvEnded": "Umgebung zurückgesetzt ({name}).",
+      "SpeakerChallenge": "Herausforderung"
+    },
+    "Damage": {
+      "NoteDice": "{type}-Attacke: +{n} Würfel auf den Schadenspool",
+      "NoteReduce": "{type}-Attacke: Gesamtschaden −{n}",
+      "NoteNoSE": "Kein Zusatzschaden durch Schwächen von: {types}",
+      "FieldTitle": "Feldeffekte",
+      "ApplyField": "Wetter-Regeln anwenden",
+      "DialogTitle": "Schadenswurf: {move}",
+      "HoldBack": "Zurückhalten",
+      "Normal": "Normal",
+      "Crit": "Volltreffer",
+      "CritText": "Ein Volltreffer! ",
+      "HoldBackText": "Es hält sich zurück! ",
+      "ChatDice": "+{n} Würfel durch {weather}",
+      "ChatReduced": "−{n} Schaden durch {weather}",
+      "ChatNoSE": "{weather}: Die Flug-Schwäche zählt nicht.",
+      "Deals": "Die Attacke verursacht {n} Schaden!",
+      "Took": "{name} erleidet {n} Schaden!",
+      "NoDamage": "{name} erleidet keinen Schaden.",
+      "Healed": "{name} erhält {n} KP zurück.",
+      "Apply": "Schaden anwenden",
+      "Recoil": "Rückstoß würfeln",
+      "NotePowerZero": "{type}-Attacke: Stärke 0",
+      "ChatPower": "Stärke {n} durch {name}",
+      "NoteConvert": "{from}-Attacke zählt als {to}",
+      "NoteNoSEFrom": "Kein sehr effektiver Schaden durch {type}",
+      "NoteGravity": "Boden-Attacke: Immunität gegen Boden entfällt",
+      "NoteForceField": "{name} ({side}): Schaden −1",
+      "ChatConvert": "{from} wird zu {to}",
+      "ChatNoSEFrom": "{name}: kein sehr effektiver Schaden",
+      "ChatForceField": "−1 Schaden durch {name}",
+      "HealButton": "{n} KP heilen",
+      "SingleTargetLimit": "{move} kann nur ein einzelnes Ziel treffen – du hast {n} ausgewählt.",
+      "RankTargetLimit": "Der Rang von {name} erlaubt höchstens {max} Ziel(e) gleichzeitig – du hast {n} ausgewählt.",
+      "NoteNoCrit": "{name} ({side}): keine Volltreffer",
+      "ChatNoCrit": "{name}: kein Volltreffer – zählt als normaler Treffer",
+      "ChatDiceMinus": "−{n} Würfel durch {weather}",
+      "NoteDiceFrom": "{name}: {type}-Attacke +{n} Würfel",
+      "NoteDiceAll": "{name}: {n} Würfel auf alle Schadenspools"
+    },
+    "Eff": {
+      "Immune": "Das hat keine Wirkung …",
+      "Super": "Das ist sehr effektiv! (+{n})",
+      "NotVery": "Das ist nicht sehr effektiv … ({n})",
+      "Opt": {
+        "m3": "Dreifach nicht sehr effektiv (−3)",
+        "m2": "Doppelt nicht sehr effektiv (−2)",
+        "m1": "Nicht sehr effektiv (−1)",
+        "0": "Neutral",
+        "p1": "Sehr effektiv (+1)",
+        "p2": "Doppelt sehr effektiv (+2)",
+        "p3": "Dreifach sehr effektiv (+3)"
+      }
+    },
+    "Roll": {
+      "Successes": "{n} Erfolge",
+      "Rerolls": "({n} von {of} neu gewürfelt)"
+    },
+    "Round": {
+      "EndTitle": "Rundenende: {weather}",
+      "EndText": "Jedes betroffene Pokémon erleidet {n} Schaden. Nicht betroffen: {immune}.",
+      "CoverHint": "Wer vollständig bedeckt ist (oder durch eine Fähigkeit geschützt), erhält keinen Schaden – einfach nicht anwenden.",
+      "ApplyOne": "{n} Schaden anwenden",
+      "ApplyAll": "Allen Schaden anwenden",
+      "StartTitle": "Rundenbeginn: {weather}",
+      "StartText": "Pokémon mit {attr} {max} oder weniger brauchen eine {attr}sprobe mit {s} Erfolgen – sonst {n} {type}-Schaden.",
+      "Typeless": "typenlosen",
+      "CheckButton": "{attr} würfeln ({n})",
+      "CheckFlavor": "{attr}sprobe gegen {weather} ({s} Erfolge nötig)",
+      "CheckPassed": "{name} trotzt dem Wetter!",
+      "CheckFailed": "{name} scheitert und erleidet {n} {type}-Schaden.",
+      "HealTitle": "Rundenende: {terrain}",
+      "HealText": "Alle auf der Seite „{side}“ heilen {n} KP.",
+      "HealOne": "+{n} KP",
+      "HealAll": "Alle heilen"
+    },
+    "Attr": {
+      "vitality": "Vitalität",
+      "dexterity": "Geschick"
+    },
+    "Notify": {
+      "GMOnly": "Nur die Spielleitung kann das Wetter ändern.",
+      "ActorMissing": "Das Pokémon existiert nicht mehr.",
+      "NotOwner": "Dafür brauchst du Besitzrechte an diesem Pokémon.",
+      "AilmentBlocked": "{weather}: {name} kann den Status „{ailment}“ gerade nicht erhalten.",
+      "ChanceBonus": "+{n} Chance-Würfel durch {weather}",
+      "GravityPenalty": "Erdanziehung: {move} erhält zusätzlich Geringe Genauigkeit {n}.",
+      "SelectToken": "Wähle zuerst ein oder mehrere Tokens aus.",
+      "StatBlocked": "{weather}: Die Werte von {name} können gerade nicht gesenkt werden.",
+      "NoGM": "Keine Spielleitung online – das Wetter kann gerade nicht geändert werden.",
+      "Requested": "An die Spielleitung gesendet.",
+      "NightPenalty": "Nacht: {move} erhält zusätzlich Geringe Genauigkeit {n}.",
+      "FogPenalty": "Nebel/Dunkelheit: {move} erhält zusätzlich Geringe Genauigkeit {n}.",
+      "NoEvasion": "{name}: Ausweichen ist hier nicht möglich.",
+      "NoClash": "{name}: Clash ist hier nicht möglich."
+    },
+    "Visual": {
+      "Sandstorm": "Pokérole: Sandsturm",
+      "Hail": "Pokérole: Hagel",
+      "Desolate": "Pokérole: Glühende Hitze",
+      "Typhoon": "Pokérole: Taifun",
+      "Winds": "Pokérole: Starke Winde",
+      "Drizzle": "Pokérole: Nieselregen",
+      "Breeze": "Pokérole: Leichte Brise",
+      "Fog": "Pokérole: Nebel",
+      "LightSnow": "Pokérole: Leichter Schneefall"
+    },
+    "Picker": {
+      "Title": "Wetter",
+      "Scene": "Szene",
+      "Current": "Aktuell",
+      "RoundsLeft": "Runden übrig",
+      "SpecialHint": "Sonderwetter – sperrt andere Wetter",
+      "ShowRules": "Regeln anzeigen",
+      "Duration": "Dauer in Runden",
+      "DurationHint": "0 = bis du es beendest",
+      "Visual": "Optik auf dem Spielfeld",
+      "VisualDefault": "Passend zum Wetter",
+      "VisualNone": "Keine Partikel",
+      "Clear": "Wetter beenden",
+      "LockedTitle": "Wetter ist gesperrt",
+      "LockedText": "{current} verhindert laut Regeln, dass {next} aktiviert wird. Trotzdem wechseln?",
+      "TitleTerrain": "Feld",
+      "ClearTerrain": "Feld beenden",
+      "TerrainHint": "Ein Feld kann zusätzlich zum Wetter aktiv sein – aber immer nur eines. Ein neues Feld ersetzt das alte.",
+      "Side": "Seite des Feldes",
+      "SideHint": "Nur für Felder, die eine Seite betreffen (Grasfeld). Vorgabe: Seite des ausgewählten Tokens.",
+      "TitleCondition": "Feldwirkungen",
+      "Unlimited": "unbegrenzt",
+      "ActiveConditions": "Aktiv in dieser Szene",
+      "Remove": "Entfernen",
+      "TriggerHazards": "Fallen für ausgewählte Tokens auslösen",
+      "UserSide": "Seite des Anwenders",
+      "UserSideHint": "Vorgabe: ausgewähltes Token. Eintrittsfallen landen automatisch auf der Gegenseite.",
+      "DurationDefault": "Standard",
+      "DurationConditionHint": "Leer = Regelwert der Attacke, 0 = unbegrenzt",
+      "NeedsWeatherTitle": "Kein Hagel oder Schnee",
+      "NeedsWeatherText": "{name} schlägt laut Regeln fehl, wenn weder Hagel noch Schnee herrscht. Trotzdem aktivieren?",
+      "NeedsWeatherHint": "Nur bei Hagel oder Schnee",
+      "TitleTime": "Tageszeit",
+      "ClearTime": "Tageszeit zurücksetzen",
+      "TimeHint": "Die Tageszeit gilt zusätzlich zu Wetter und Feld. Beim Zurücksetzen wird die vorherige Dunkelheit der Szene wiederhergestellt.",
+      "Darkness": "Szenen-Dunkelheit anpassen",
+      "DarknessHint": "Setzt die Foundry-Dunkelheit der Szene passend zur Tageszeit und blendet weich über.",
+      "NightTitle": "Es ist Nacht",
+      "NightText": "{name} kann laut Regeln nachts nicht aktiv sein. Trotzdem aktivieren?",
+      "GroupRules": "Wetter mit Regelwirkung",
+      "GroupMild": "Stimmungswetter",
+      "GroupMildHint": "Eigene Ergänzung, nicht im Regelwerk: nur Optik und Atmosphäre, keine Regelwirkung.",
+      "TitleEnv": "Umgebung",
+      "ClearEnv": "Umgebung zurücksetzen",
+      "GroupOutdoor": "Draußen",
+      "GroupIndoor": "Drinnen",
+      "GroupIndoorHint": "Drinnen ist Wetter, das laut Regeln nicht in Innenräumen aktiv sein kann, nicht möglich – ein solches Wetter endet beim Wechsel.",
+      "IndoorTitle": "Drinnen",
+      "IndoorText": "{name} kann laut Regeln nicht in Innenräumen aktiv sein. Trotzdem aktivieren?",
+      "TitleChallenge": "Umgebungsherausforderungen",
+      "ChallengeHint": "Optionale Regeln aus dem Regelbuch (S. 90–91). Turniere nutzen meist eine oder zwei gleichzeitig. Standarddauer: ganze Szene."
+    },
+    "Info": {
+      "Title": "Wetter & Feld",
+      "Empty": "In dieser Szene ist gerade weder Wetter noch Feld aktiv.",
+      "Change": "Wetter ändern",
+      "ChangeTerrain": "Feld ändern",
+      "ChangeCondition": "Feldwirkungen",
+      "ChangeTime": "Tageszeit",
+      "ChangeEnv": "Umgebung",
+      "ChangeChallenge": "Herausforderungen"
+    },
+    "Badge": {
+      "Rounds": "{n} Rd.",
+      "SetWeather": "Wetter",
+      "TooltipGM": "Klick: Fenster öffnen · Rechtsklick: Regeln · Ziehen: verschieben · Doppelklick: zurück in den Stapel",
+      "TooltipPlayer": "Klick: Regeln anzeigen · Ziehen: verschieben · Doppelklick: zurück in den Stapel",
+      "SetTerrain": "Feld",
+      "SetCondition": "Wirkungen",
+      "SetTime": "Tageszeit",
+      "SetEnv": "Umgebung",
+      "SetChallenge": "Herausforderungen"
+    },
+    "Settings": {
+      "autoDamage": {
+        "Name": "Wetter im Schadenswurf",
+        "Hint": "Übernimmt den Schadenswurf der Attacken-Karte: Zusatzwürfel, Schadensabzug und Sonderregeln (z. B. Starke Winde) werden eingerechnet. Andere Module können sich hier später einklinken."
+      },
+      "autoMoveFail": {
+        "Name": "Attacken schlagen fehl / gesperrt",
+        "Hint": "Wasser bei Extremer Sonne und Feuer im Taifun schlagen fehl; im Psychofeld sind Reaktionen für Pokémon am Boden gesperrt."
+      },
+      "failConsumesAction": {
+        "Name": "Fehlschlag kostet Aktion",
+        "Hint": "Eine wegen des Wetters fehlschlagende Attacke zählt als benutzt (nur mit der System-Automatik für Kampfressourcen)."
+      },
+      "autoStats": {
+        "Name": "Statuswerte durch Wetter & Wirkungen",
+        "Hint": "Wetter-Boni (Gestein/Sandsturm, Eis/Schnee), Wunderraum, Rückenwind und der Erdanziehungs-Malus – gilt für Tokens in der Szene."
+      },
+      "autoAilments": {
+        "Name": "Statusschutz durch Wetter & Felder",
+        "Hint": "Verhindert z. B. Eingefroren bei Sonne, Verbrennung 2/3 bei Regen, Schlaf im Elektrofeld und alle Status im Nebelfeld. Heilt beim Aktivieren von Nebel- und Elektrofeld. Weißnebel verhindert das Senken von Werten."
+      },
+      "autoChance": {
+        "Name": "Chance-Würfel durch Wetter",
+        "Hint": "+1 Chance-Würfel für Eingefroren bei Schnee und Hagel."
+      },
+      "autoEndOfRound": {
+        "Name": "Rundenende-Effekte",
+        "Hint": "Sandsturm und Hagel: Schaden-Karte. Grasfeld: Heil-Karte."
+      },
+      "autoStartOfRound": {
+        "Name": "Proben zum Rundenbeginn",
+        "Hint": "Extreme Sonne, Taifun, Starke Winde: Chat-Karte mit Proben-Buttons für betroffene Pokémon."
+      },
+      "affectTrainers": {
+        "Name": "Trainer sind betroffen",
+        "Hint": "Bezieht Trainer im Kampf in Rundenschaden und Proben mit ein."
+      },
+      "minDamageAfterReduction": {
+        "Name": "Mindestschaden nach Wetter-Abzug",
+        "Hint": "Was übrig bleibt, wenn z. B. Regen den Schaden einer Feuer-Attacke senkt.",
+        "Zero": "0 (Regeltext wörtlich)",
+        "One": "1 (Treffer machen immer Schaden)"
+      },
+      "defaultDuration": {
+        "Name": "Standard-Wetterdauer",
+        "Hint": "Vorgabe in Runden im Wetter-Fenster (0 = unbegrenzt)."
+      },
+      "announce": {
+        "Name": "Wetterwechsel im Chat",
+        "Hint": "Postet eine Wetterkarte, wenn sich das Wetter ändert."
+      },
+      "coreVisuals": {
+        "Name": "Foundry-Wettereffekte nutzen",
+        "Hint": "Setzt beim Wetterwechsel auch den Wettereffekt der Szene (Regen, Schnee …). Beim Beenden wird der vorherige Effekt wiederhergestellt."
+      },
+      "tintOverlay": {
+        "Name": "Farbfilter für Wetter",
+        "Hint": "Leichter Farbschleier über dem Spielfeld passend zum Wetter (nur für dich)."
+      },
+      "showBadge": {
+        "Name": "Wetter-/Feldanzeige",
+        "Hint": "Zeigt Wetter und Feld als Schilder über dem Spielfeld (nur für dich)."
+      },
+      "terrainDuration": {
+        "Name": "Standard-Felddauer",
+        "Hint": "Vorgabe in Runden im Feld-Fenster (Regelwert: 4, 0 = unbegrenzt)."
+      },
+      "hudAnchor": {
+        "Name": "Position der Wetter-/Feldanzeige",
+        "Hint": "Grundposition des Stapels für alle. Jedes Schild lässt sich zusätzlich einzeln wegziehen (pro Spieler); Doppelklick schickt es zurück in den Stapel.",
+        "topRight": "Oben rechts (folgt der Seitenleiste)",
+        "belowCarousel": "Oben mittig, unter dem Carousel Tracker",
+        "topLeft": "Oben links",
+        "bottomRight": "Unten rechts (folgt der Seitenleiste)",
+        "topCenter": "Oben mittig",
+        "bottomLeft": "Unten links (über der Spielerliste)"
+      },
+      "autoHazards": {
+        "Name": "Eintrittsfallen auslösen",
+        "Hint": "Wer während eines laufenden Kampfes neu hinzukommt, löst die Fallen seiner Seite aus (Chat-Karte mit Knöpfen)."
+      },
+      "jumpMoves": {
+        "Name": "Spring-/Flug-Attacken (Erdanziehung)",
+        "Hint": "Kommagetrennte Attackennamen, die bei Erdanziehung zusätzlich Geringe Genauigkeit 2 erhalten."
+      },
+      "moveButtons": {
+        "Name": "Buttons in Attacken-Karten",
+        "Hint": "Attacken, die Wetter, Felder oder Feldwirkungen auslösen, bekommen in ihrer Chatkarte einen Aktivieren-Button. Spieler-Klicks führt die SL automatisch aus."
+      },
+      "moveWeatherDuration": {
+        "Name": "Dauer von Wetter durch Attacken",
+        "Hint": "Runden, wenn die Attacke selbst keine Dauer vorgibt (0 = unbegrenzt)."
+      },
+      "tintAnimation": {
+        "Name": "Farbfilter bewegen",
+        "Hint": "Lässt die Farbfilter sanft pulsieren (Elektrofeld, Nebelfeld, Extreme Sonne …). Aus = ruhiger, unbewegter Farbschleier (nur für dich)."
+      },
+      "timeDarkness": {
+        "Name": "Tageszeit: Szenen-Dunkelheit anpassen",
+        "Hint": "Vorgabe im Tageszeit-Fenster. Setzt die Dunkelheit der Szene je nach Tageszeit."
+      },
+      "darknessMorning": {
+        "Name": "Dunkelheit am Morgen",
+        "Hint": "0 = taghell, 1 = vollständig dunkel."
+      },
+      "darknessDay": {
+        "Name": "Dunkelheit am Tag",
+        "Hint": "0 = taghell, 1 = vollständig dunkel."
+      },
+      "darknessEvening": {
+        "Name": "Dunkelheit am Abend",
+        "Hint": "0 = taghell, 1 = vollständig dunkel."
+      },
+      "darknessNight": {
+        "Name": "Dunkelheit in der Nacht",
+        "Hint": "0 = taghell, 1 = vollständig dunkel."
+      },
+      "darknessAnimation": {
+        "Name": "Überblendung der Dunkelheit (Sekunden)",
+        "Hint": "Wie lange der Wechsel der Szenen-Dunkelheit dauert (0 = sofort)."
+      },
+      "nightEndsSun": {
+        "Name": "Nacht beendet Sonnig",
+        "Hint": "Bricht die Nacht herein, endet Sonnig automatisch (außer es wurde per Max Flare oder von der SL erzwungen). Sonnentag schlägt nachts fehl."
+      },
+      "nightAccuracy": {
+        "Name": "Dunkelheit: Genauigkeitsmalus bei Nacht",
+        "Hint": "Nachts erhalten Attacken gegen Gegner zusätzlich Geringe Genauigkeit 1 (Umgebungsherausforderung „Dunkelheit“ aus dem Regelbuch)."
+      },
+      "indoorEndsWeather": {
+        "Name": "Drinnen beendet Wetter",
+        "Hint": "Wechselt die Umgebung zu Höhle oder Gebäude, endet Wetter, das laut Regeln nicht in Innenräumen aktiv sein kann. Attacken wie Regentanz schlagen dort fehl."
+      },
+      "challengeBlocks": {
+        "Name": "Herausforderungen: Ausweichen/Clash sperren",
+        "Hint": "Blumenwiese und Endstation verhindern die Ausweichen- bzw. Clash-Knöpfe im Chat."
+      },
+      "underwaterStart": {
+        "Name": "Unter Wasser: Start-Schwierigkeit",
+        "Hint": "Benötigte Erfolge in der ersten Runde. Danach +2 je Runde (Regelbuch)."
+      },
+      "showEmptyBadges": {
+        "Name": "Leere Schilder anzeigen (SL)",
+        "Hint": "Zeigt auch Schilder ohne aktiven Effekt (blass), damit du sie per Klick setzen kannst. Spieler sehen leere Schilder nie."
+      }
+    },
+    "Terrain": {
+      "none": "Kein Feld",
+      "electric": {
+        "Name": "Elektrofeld",
+        "Flavor": "Das Kampffeld steht unter Strom – zwischen den Funken und der knisternden Spannung kann sich niemand entspannen.",
+        "Rules": {
+          "dice": "Physische und spezielle Elektro-Attacken erhalten +1 Würfel auf ihren Schadenspool.",
+          "sleep": "Pokémon ohne Immunität gegen Boden werden vom Status Schlaf geheilt und können solange nicht einschlafen.",
+          "duration": "Wirkt auf das ganze Kampffeld. Dauer: 4 Runden."
+        }
+      },
+      "grassy": {
+        "Name": "Grasfeld",
+        "Flavor": "Rund um den Anwender sprießt eine Wiese, durch die die Natur ihm viele Segnungen schenkt.",
+        "Rules": {
+          "side": "Wirkt nur auf der Seite des Anwenders.",
+          "dice": "Physische und spezielle Pflanzen-Attacken erhalten +1 Würfel auf ihren Schadenspool.",
+          "heal": "Alle auf der Seite des Anwenders heilen am Ende jeder Runde 1 KP.",
+          "will": "Zum Aktivieren muss 1 Willenspunkt ausgegeben werden.",
+          "duration": "Dauer: 4 Runden."
+        }
+      },
+      "misty": {
+        "Name": "Nebelfeld",
+        "Flavor": "Ein rosa Nebel hüllt das Kampffeld ein, schützend und beruhigend. Er besänftigt selbst die wildesten Bestien.",
+        "Rules": {
+          "cure": "Alle Statusprobleme und Zustände werden geheilt.",
+          "block": "Solange das Feld besteht, können keine neuen zugefügt werden.",
+          "dragon": "Physische und spezielle Drachen-Attacken haben Stärke 0.",
+          "duration": "Wirkt auf das ganze Kampffeld. Dauer: 4 Runden."
+        }
+      },
+      "psychic": {
+        "Name": "Psychofeld",
+        "Flavor": "Psychische Wellen durchfluten die Arena. Das Summen im Kopf macht alle träge, jede Aufgabe dauert länger als sie sollte.",
+        "Rules": {
+          "dice": "Physische und spezielle Psycho-Attacken erhalten +1 Würfel auf ihren Schadenspool.",
+          "reaction": "Pokémon ohne Immunität gegen Boden können keine Attacken mit Reaktion oder später Reaktion einsetzen.",
+          "duration": "Wirkt auf das ganze Kampffeld. Dauer: 4 Runden."
+        }
+      }
+    },
+    "Side": {
+      "1": "Verbündete",
+      "0": "Neutrale",
+      "-1": "Gegner",
+      "-2": "Geheim",
+      "all": "Ganzes Feld"
+    },
+    "Condition": {
+      "none": "Keine Wirkung",
+      "Group": {
+        "battlefield": "Ganzes Kampffeld",
+        "side": "Seite des Anwenders",
+        "hazard": "Eintrittsfallen (Seite der Gegner)",
+        "challenge": "Umgebungsherausforderungen"
+      },
+      "gravity": {
+        "Name": "Erdanziehung",
+        "Flavor": "Eine unsichtbare Kraft zieht alle zu Boden und hält sie davon ab, abzuheben.",
+        "Rules": {
+          "ground": "Niemand im Feld ist mehr immun gegen Boden-Attacken – alle gelten als „am Boden“.",
+          "jump": "Attacken, die Springen oder Fliegen erfordern, erhalten zusätzlich „Geringe Genauigkeit 2“.",
+          "duration": "Wirkt auf das ganze Kampffeld. Dauer: 4 Runden."
+        }
+      },
+      "ionDeluge": {
+        "Name": "Ionenschauer",
+        "Flavor": "Der Anwender elektrisiert alle Teilchen in der Umgebung – mit schockierenden Folgen!",
+        "Rules": {
+          "convert": "Schaden von Normal-Attacken zählt als Elektro-Schaden.",
+          "duration": "Wirkt auf das ganze Kampffeld. Dauer: die ganze Szene."
+        }
+      },
+      "mudSport": {
+        "Name": "Lehmsuhler",
+        "Flavor": "Der Anwender bedeckt das ganze Feld mit Schlamm. Strom kann nicht richtig fließen, Elektro-Attacken sind stark geschwächt.",
+        "Rules": {
+          "power": "Physische und spezielle Elektro-Attacken haben Stärke 0.",
+          "se": "Pokémon, die schwach gegen Elektro sind, erleiden dadurch keinen sehr effektiven Schaden.",
+          "duration": "Wirkt auf das ganze Kampffeld. Dauer: 4 Runden."
+        }
+      },
+      "waterSport": {
+        "Name": "Nassmacher",
+        "Flavor": "Ein einzelner Tropfen löscht kein loderndes Feuer – aber was ist der Ozean anderes als eine Menge Tropfen?",
+        "Rules": {
+          "power": "Physische und spezielle Feuer-Attacken haben Stärke 0.",
+          "se": "Pokémon, die schwach gegen Feuer sind, erleiden dadurch keinen sehr effektiven Schaden.",
+          "duration": "Wirkt auf das ganze Kampffeld. Dauer: 4 Runden."
+        }
+      },
+      "trickRoom": {
+        "Name": "Bizarroraum",
+        "Flavor": "Die Realität im Kampffeld ist verzerrt, die Zeit fließt für alle anders. Wer nicht hetzt, passt sich leichter an.",
+        "Rules": {
+          "order": "Die Initiative-Reihenfolge wird umgekehrt.",
+          "duration": "Wirkt auf das ganze Kampffeld. Dauer: 4 Runden."
+        }
+      },
+      "wonderRoom": {
+        "Name": "Wunderraum",
+        "Flavor": "Das Kampffeld stellt den Geist auf die Probe. Ein starker Geist macht einen starken Körper – ein schwacher Geist einen gebrechlichen.",
+        "Rules": {
+          "swap": "Verteidigung und Spezial-Verteidigung aller im Feld werden mit Einsicht statt Vitalität berechnet.",
+          "optional": "Wird die optionale Regel „Einsicht als Sp. Vert.“ genutzt, werden die Berechnungen getauscht.",
+          "duration": "Wirkt auf das ganze Kampffeld. Dauer: 4 Runden."
+        }
+      },
+      "reflect": {
+        "Name": "Reflektor",
+        "Flavor": "Eine ätherische, spiegelartige Wand teilt das Kampffeld und wirft die Wucht der meisten Schläge zurück.",
+        "Rules": {
+          "field": "Kraftfeld gegen physischen Schaden: Schaden −1 (auch auf 0).",
+          "duration": "Seite des Anwenders. Dauer: 4 Runden."
+        }
+      },
+      "lightScreen": {
+        "Name": "Lichtschild",
+        "Flavor": "Eine Lichtbarriere entsteht über der halben Kampffläche – jede Energie, die hindurch will, löst sich auf.",
+        "Rules": {
+          "field": "Kraftfeld gegen speziellen Schaden: Schaden −1 (auch auf 0).",
+          "duration": "Seite des Anwenders. Dauer: 4 Runden."
+        }
+      },
+      "auroraVeil": {
+        "Name": "Auroraschleier",
+        "Flavor": "Ist es kalt genug, legt sich schönes Polarlicht über die halbe Kampffläche und lenkt Angriffe ab.",
+        "Rules": {
+          "field": "Kraftfeld gegen physischen und speziellen Schaden: Schaden −1 (auch auf 0).",
+          "weather": "Schlägt fehl, wenn kein Hagel oder Schnee herrscht. Bleibt 4 Runden bestehen, auch wenn das Wetter vorher endet.",
+          "duration": "Seite des Anwenders. Dauer: 4 Runden."
+        }
+      },
+      "safeguard": {
+        "Name": "Bodyguard",
+        "Flavor": "Ein Kraftfeld deckt die halbe Kampffläche ab und filtert alle Unreinheiten und bösen Absichten der anderen Seite heraus.",
+        "Rules": {
+          "immune": "Alle auf der Seite sind immun gegen Statusprobleme und Zustände.",
+          "remain": "Bereits bestehende Statusprobleme und Zustände bleiben.",
+          "duration": "Seite des Anwenders. Dauer: 4 Runden."
+        }
+      },
+      "tailwind": {
+        "Name": "Rückenwind",
+        "Flavor": "Flug-Pokémon wissen am besten, wie man den Wind nutzt. Lass dich vom Luftzug zum Sieg tragen.",
+        "Rules": {
+          "dex": "Alle auf der Seite des Anwenders erhalten +2 Geschick.",
+          "duration": "Seite des Anwenders. Windattacke. Dauer: 4 Runden."
+        }
+      },
+      "spikes": {
+        "Name": "Stachler",
+        "Flavor": "Spitze Stacheln liegen überall verstreut – wer nicht aufpasst, tritt hinein.",
+        "Rules": {
+          "hazard": "Eintrittsfalle auf der Seite der Gegner.",
+          "effect": "Pokémon, die den Kampf betreten, erleiden 1 typenlosen Schaden.",
+          "stack": "Stapelt nicht.",
+          "ground": "Pokémon, die gegen Boden immun sind, sind nicht betroffen."
+        }
+      },
+      "stealthRock": {
+        "Name": "Tarnsteine",
+        "Flavor": "Eine Falle aus spitzen Steinen schießt auf das Opfer, bevor es überhaupt merkt, was passiert.",
+        "Rules": {
+          "hazard": "Eintrittsfalle auf der Seite der Gegner.",
+          "effect": "Pokémon, die den Kampf betreten, erleiden 1 Gesteins-Schaden.",
+          "stack": "Stapelt nicht."
+        }
+      },
+      "stickyWeb": {
+        "Name": "Klebenetz",
+        "Flavor": "Ein klebriges Netz überzieht die Arena – neu ankommende Gegner können sich kaum noch frei bewegen.",
+        "Rules": {
+          "hazard": "Eintrittsfalle auf der Seite der Gegner.",
+          "effect": "Gegner, die den Kampf betreten, verlieren 1 Geschick.",
+          "ground": "Pokémon, die gegen Boden immun sind, sind nicht betroffen."
+        }
+      },
+      "toxicSpikes": {
+        "Name": "Giftspitzen",
+        "Flavor": "Winzige giftgetränkte Stacheln liegen bereit. Der Kampf hat noch nicht begonnen, und die Gegner sind schon besiegt.",
+        "Rules": {
+          "hazard": "Eintrittsfalle auf der Seite der Gegner.",
+          "effect": "Gegner, die den Kampf betreten, werden vergiftet. 1 Chance-Würfel: bei Erfolg stattdessen schwer vergiftet.",
+          "ground": "Pokémon, die gegen Boden immun sind, sind nicht betroffen."
+        }
+      },
+      "mist": {
+        "Name": "Weißnebel",
+        "Flavor": "Eine dichte Nebelschicht verhüllt ein Rudel Pokémon – wer sie austricksen und schwächen will, muss sie erst einmal finden.",
+        "Rules": {
+          "block": "Attribute und Werte der Betroffenen können nicht gesenkt werden.",
+          "remain": "Bereits gesenkte Attribute und Werte bleiben.",
+          "duration": "Anwender und Verbündete (am Tisch als Seite des Anwenders). Dauer: 4 Runden."
+        }
+      },
+      "luckyChant": {
+        "Name": "Beschwörung",
+        "Flavor": "Ein uralter Glücksspruch hüllt die eigene Seite ein – gezielte Treffer gleiten einfach ab.",
+        "Rules": {
+          "crit": "Pokémon auf der Seite des Anwenders erleiden keine Volltreffer. Ein Volltreffer gegen sie zählt als normaler Treffer.",
+          "duration": "Seite des Anwenders. Dauer: 4 Runden.",
+          "reroll": "Bei jedem Wurf darf 1 Würfel ohne Erfolg kostenlos neu gewürfelt werden (wird im Würfeldialog automatisch als Neuwurf eingetragen)."
+        }
+      },
+      "fogDarkness": {
+        "Name": "Nebel/Dunkelheit",
+        "Flavor": "Eingeschränkte Sicht – kaum zu erkennen, wo der Gegner steht.",
+        "Rules": {
+          "accuracy": "Alle Attacken gegen Gegner erhalten zusätzlich Geringe Genauigkeit 1 (nicht zusätzlich zur Nacht-Dunkelheit)."
+        }
+      },
+      "underwater": {
+        "Name": "Unter Wasser",
+        "Flavor": "Ein Wettlauf gegen die Zeit – irgendwann geht jedem die Luft aus.",
+        "Rules": {
+          "breath": "Am Rundenende würfeln alle außer Wasser-Pokémon – auch Trainer – Vitalität, um die Luft anzuhalten. Die Schwierigkeit steigt jede Runde um 2.",
+          "faint": "Wer scheitert, wird kampfunfähig."
+        }
+      },
+      "onFire": {
+        "Name": "In Flammen!",
+        "Flavor": "Gefährliche Flammen lodern überall auf dem Kampffeld.",
+        "Rules": {
+          "burn": "Am Ende jeder Runde: 3 Chance-Würfel je Kämpfer, um Verbrennung 2. Grades zuzufügen."
+        }
+      },
+      "muddy": {
+        "Name": "Matschig",
+        "Flavor": "Schwieriges Gelände – jeder Schritt bleibt im Schlamm stecken.",
+        "Rules": {
+          "dex": "Alle Pokémon am Boden haben −1 Geschick.",
+          "blocked": "Pokémon am Boden sind blockiert (bitte von Hand berücksichtigen)."
+        }
+      },
+      "electricPoles": {
+        "Name": "Strommasten",
+        "Flavor": "Typ-verstärkende Elemente: Überall knistert Strom.",
+        "Rules": {
+          "dice": "Elektro-Attacken erhalten +1 Würfel auf ihren Schadenspool."
+        }
+      },
+      "lovelyFlowers": {
+        "Name": "Blumenwiese",
+        "Flavor": "Beruhigende Wirkung: Ein köstlicher Duft liegt über dem Feld, verhindert Ausweichen und dämpft die Angriffslust.",
+        "Rules": {
+          "damage": "Alle Schadenspools erhalten −2 Würfel.",
+          "evasion": "Ausweichen ist nicht möglich."
+        }
+      },
+      "cemetery": {
+        "Name": "Pokémon-Friedhof",
+        "Flavor": "Ein furchteinflößender Ort.",
+        "Rules": {
+          "intimidate": "+2 Würfel auf alle Würfe mit Einschüchtern.",
+          "runAway": "Pokémon, die nicht vom Typ Geist sind, erhalten die Fähigkeit „Angsthase“ (bitte von Hand berücksichtigen)."
+        }
+      },
+      "sewer": {
+        "Name": "Kanalisation/Müllhalde",
+        "Flavor": "Unhygienische Verhältnisse – das Kampffeld steht knietief im Unrat.",
+        "Rules": {
+          "poison": "Am Ende jeder Runde: 3 Chance-Würfel je Kämpfer, um eine Vergiftung zuzufügen."
+        }
+      },
+      "minefield": {
+        "Name": "Minenfeld",
+        "Flavor": "Versteckte Fallen – pass auf, wo du hintrittst.",
+        "Rules": {
+          "mines": "Alle Pokémon, die das Kampffeld betreten, erleiden 1 typenlosen Schaden."
+        }
+      },
+      "jungle": {
+        "Name": "Tief im Dschungel",
+        "Flavor": "Zusätzliche Tarnung: Dichtes Blattwerk bedeckt das Kampffeld.",
+        "Rules": {
+          "skills": "+2 Würfel auf alle Würfe mit Heimlichkeit und Natur."
+        }
+      },
+      "healingPits": {
+        "Name": "Heilquellen",
+        "Flavor": "KP-spendende Quellen: Einige Stellen im Feld heilen, wer seine Aktion nutzt, um sie zu berühren.",
+        "Rules": {
+          "heal": "Eine Aktion zum Berühren heilt 1 KP. Danach ist die Stelle erschöpft (von Hand verwalten)."
+        }
+      },
+      "highPoles": {
+        "Name": "Hohe Pfähle",
+        "Flavor": "Absturzgefahr: Gekämpft wird auf schmalen, hohen Pfählen.",
+        "Rules": {
+          "balance": "Am Rundenende würfeln alle außer Flug-Pokémon Geschick + Athletik, um das Gleichgewicht zu halten. Bei Fehlschlag 2 Schaden."
+        }
+      },
+      "tornWorld": {
+        "Name": "Zerrissene Welt",
+        "Flavor": "Verzerrter Raum: Die Gesetze der Physik haben das Kampffeld verlassen.",
+        "Rules": {
+          "targets": "Das Ziel jeder Attacke wird zufällig geändert (von Hand bzw. per Würfel bestimmen)."
+        }
+      },
+      "sprinklers": {
+        "Name": "Sprinkleranlage",
+        "Flavor": "Typ-verändernde Wirkung: Aktive Sprinkler durchnässen alle auf dem Feld.",
+        "Rules": {
+          "type": "Der Typ aller Pokémon wird zu Wasser (nur solange die Herausforderung aktiv ist).",
+          "duration": "Dauer: die ganze Szene."
+        }
+      },
+      "finalDestination": {
+        "Name": "Endstation",
+        "Flavor": "Kraftprobe: nur rohe Stärke zählt.",
+        "Rules": {
+          "items": "Keine Items (bitte von Hand berücksichtigen).",
+          "evasion": "Kein Ausweichen, kein Clash."
+        }
+      }
+    },
+    "Hazard": {
+      "Title": "{name} betritt das Kampffeld",
+      "NotAffected": "nicht betroffen",
+      "TypeImmune": "durch Typ immun",
+      "Damage": "{n} {type}-Schaden",
+      "Stat": "{stat} {n}",
+      "Apply": "Anwenden",
+      "Ailment": "Vergiftet ({n} Chance-Würfel auf schwere Vergiftung)",
+      "Roll": "Würfeln & anwenden",
+      "StatLimit": "Der Wert kann nicht weiter sinken.",
+      "StatApplied": "{name}: {stat} {n}.",
+      "ChanceFlavor": "{name}: Chance auf schwere Vergiftung",
+      "ChanceHit": "Schwer vergiftet!",
+      "ChanceMiss": "Nur vergiftet.",
+      "AlreadyHas": "Hat den Status bereits.",
+      "AilmentApplied": "{name} ist jetzt {ailment}."
+    },
+    "MoveField": {
+      "Verb": {
+        "weather": "Wetter aktivieren",
+        "terrain": "Feld aktivieren",
+        "condition": "Wirkung aktivieren"
+      },
+      "Blocked": "{move}: {name} kann nicht aktiviert werden – das aktuelle Wetter lässt sich nicht verdrängen.",
+      "NeedsWeather": "{move}: {name} schlägt fehl – es herrscht weder Hagel noch Schnee.",
+      "SheetTitle": "Wetter & Felder",
+      "SheetSets": "Attacke aktiviert",
+      "SheetDuration": "Dauer in Runden",
+      "SheetHint": "Erzeugt in der Chatkarte der Attacke einen Button. „Automatisch“ erkennt bekannte Attacken am Namen; für eigene oder übersetzte Namen (z. B. Dyna-Attacken) hier zuordnen. Dauer leer = Standard.",
+      "Auto": "Automatisch: {name}",
+      "AutoNone": "Automatisch (nichts erkannt)",
+      "None": "Nichts (auch nicht automatisch)",
+      "Group": {
+        "weather": "Wetter",
+        "terrain": "Feld",
+        "condition": "Feldwirkung"
+      },
+      "Night": "{move}: {name} schlägt fehl – es ist Nacht.",
+      "Indoor": "{move}: {name} schlägt fehl – hier drinnen ist das nicht möglich."
+    },
+    "Lucky": {
+      "Hint": "{name}: +{n} Neuwurf eingetragen"
+    },
+    "Time": {
+      "none": "Keine Tageszeit",
+      "morning": {
+        "Name": "Morgen",
+        "Flavor": "Die ersten Sonnenstrahlen kriechen über den Horizont, Tau liegt noch auf dem Gras.",
+        "Rules": {
+          "light": "Szenen-Dunkelheit leicht gedämpft (in den Einstellungen anpassbar).",
+          "evo": "Übergangszeit – zählt nicht als Nacht."
+        }
+      },
+      "day": {
+        "Name": "Tag",
+        "Flavor": "Helles Tageslicht – die meisten Pokémon sind jetzt unterwegs.",
+        "Rules": {
+          "light": "Volles Tageslicht, keine zusätzliche Dunkelheit.",
+          "sun": "Sonnig kann aktiviert werden."
+        }
+      },
+      "evening": {
+        "Name": "Abend",
+        "Flavor": "Die Sonne versinkt glühend am Horizont, die Schatten werden länger.",
+        "Rules": {
+          "light": "Szenen-Dunkelheit deutlich gedämpft (in den Einstellungen anpassbar).",
+          "evo": "Übergangszeit – zählt nicht als Nacht."
+        }
+      },
+      "night": {
+        "Name": "Nacht",
+        "Flavor": "Dunkelheit liegt über dem Land. Geister- und Unlicht-Pokémon werden aktiv, und nicht alles, was raschelt, ist harmlos.",
+        "Rules": {
+          "light": "Szene wird stark abgedunkelt (in den Einstellungen anpassbar).",
+          "sun": "Sonnig kann nicht aktiv sein – bricht die Nacht herein, endet es. Ausnahme: Max Flare.",
+          "dusk": "Finsterball: +5 Siegelstärke.",
+          "dark": "Optional (Einstellung): Attacken gegen Gegner erhalten zusätzlich Geringe Genauigkeit 1 (Umgebungsherausforderung „Dunkelheit“)."
+        }
+      }
+    },
+    "Env": {
+      "none": "Keine Umgebung",
+      "Rules": {
+        "mild": "Umgebung – eigene Ergänzung, keine Regelwirkung. Hilft bei Beschreibung und Begegnungen.",
+        "indoor": "Drinnen: Sonnig, Regen, Sandsturm und Hagel können hier nicht aktiv sein (Regelbuch), ebenso Bewölkt, Nieselregen, Brise und Schneefall."
+      },
+      "meadow": {
+        "Name": "Wiese",
+        "Flavor": "Hohes Gras wiegt sich im Wind, überall summt und zirpt es.",
+        "Habitat": "Klassisches Revier für Normal-, Pflanzen- und Käfer-Pokémon. Wer durchs hohe Gras streift, wird selten allein bleiben."
+      },
+      "forest": {
+        "Name": "Wald",
+        "Flavor": "Dichtes Blätterdach, gedämpftes Licht und der Geruch von Moos und feuchter Erde.",
+        "Habitat": "Heimat vieler Käfer-, Pflanzen- und Flug-Pokémon. Im Unterholz verstecken sich scheue Pokémon gern."
+      },
+      "mountain": {
+        "Name": "Gebirge & Klippen",
+        "Flavor": "Schroffe Felswände, schmale Pfade und ein Abgrund, der nur auf einen Fehltritt wartet.",
+        "Habitat": "Gesteins-, Boden-, Kampf- und Flug-Pokémon fühlen sich hier wohl. Wer nicht trittsicher ist, sollte vorsichtig sein."
+      },
+      "snowfield": {
+        "Name": "Schneelandschaft",
+        "Flavor": "Weiß, so weit das Auge reicht. Jeder Schritt knirscht, der Atem gefriert in der Luft.",
+        "Habitat": "Eis-Pokémon sind hier in ihrem Element, andere halten sich lieber an warmen Orten auf."
+      },
+      "swamp": {
+        "Name": "Sumpf",
+        "Flavor": "Morast saugt an den Füßen, Nebel hängt über trübem Wasser, und irgendwo blubbert es.",
+        "Habitat": "Gift-, Wasser- und Boden-Pokémon lieben das feuchte Gelände. Vorsicht beim Laufen – nicht jeder Boden trägt."
+      },
+      "desert": {
+        "Name": "Wüste",
+        "Flavor": "Flirrende Hitze über endlosen Dünen. Wasser ist hier kostbarer als Gold.",
+        "Habitat": "Boden-, Gesteins- und Feuer-Pokémon sind an die Hitze gewöhnt. Für alle anderen ist ein Tag hier eine Belastung."
+      },
+      "beach": {
+        "Name": "Strand & Küste",
+        "Flavor": "Salzige Luft, rauschende Wellen und warmer Sand zwischen den Zehen.",
+        "Habitat": "Wasser- und Flug-Pokémon tummeln sich an der Küste, im Sand verstecken sich gern Boden-Pokémon."
+      },
+      "water": {
+        "Name": "Offenes Wasser",
+        "Flavor": "Ringsum nur Wasser – ein See, ein Fluss oder das offene Meer.",
+        "Habitat": "Revier der Wasser-Pokémon. Wer nicht schwimmen oder fliegen kann, braucht ein Boot oder ein Surfer-Pokémon."
+      },
+      "volcano": {
+        "Name": "Vulkangebiet",
+        "Flavor": "Schwefeldampf steigt aus Rissen im Boden, die Luft flimmert vor Hitze.",
+        "Habitat": "Feuer- und Gesteins-Pokémon fühlen sich hier zu Hause. Ohne Schutz ist es für Menschen gefährlich."
+      },
+      "city": {
+        "Name": "Stadt",
+        "Flavor": "Straßen, Laternen, Menschenmengen – und Pokémon, die sich ans Leben zwischen den Häusern gewöhnt haben.",
+        "Habitat": "Normal-, Gift-, Elektro- und Unlicht-Pokémon kommen in Städten gut zurecht, oft in Gassen und auf Dächern."
+      },
+      "cave": {
+        "Name": "Höhle",
+        "Flavor": "Kalter Stein, tropfendes Wasser und Dunkelheit, die jedes Geräusch verschluckt.",
+        "Habitat": "Gesteins-, Boden- und Geister-Pokémon sowie Zubat & Co. leben hier. Ohne Licht kommt man nicht weit."
+      },
+      "building": {
+        "Name": "Gebäude",
+        "Flavor": "Mauern, Dach und künstliches Licht – drinnen, geschützt vor jedem Wetter.",
+        "Habitat": "Hallen, Arenen, Labore oder Ruinen. Wilde Pokémon trifft man hier seltener, Trainer umso häufiger."
+      }
+    },
+    "Challenge": {
+      "SkillHint": "{name}: +{n} Würfel eingetragen",
+      "Miss": "kein Treffer",
+      "ApplyAilment": "{ailment} anwenden",
+      "EndTitle": "Rundenende: {name}",
+      "ChanceText": "{n} Chance-Würfel je Kämpfer – eine 6 bedeutet {ailment}.",
+      "Roll": "Würfeln",
+      "BreathText": "Runde {round} unter Wasser: Vitalität mit {s} Erfolg(en), um die Luft anzuhalten.",
+      "BalanceText": "Gleichgewicht halten: {s} Erfolg(e) nötig, sonst {n} Schaden.",
+      "Pool": "Würfelpool: {pool}",
+      "CheckFlavor": "{name} ({s} Erfolg(e) nötig)",
+      "Passed": "{name} schafft es!",
+      "Faints": "{name} geht die Luft aus – kampfunfähig!",
+      "ApplyFaint": "Kampfunfähig machen",
+      "Falls": "{name} verliert das Gleichgewicht und erleidet {n} Schaden."
+    },
+    "Hub": {
+      "Title": "Wetter & Felder",
+      "Open": "Übersicht",
+      "Rules": "Aktive Regeln",
+      "ResetHud": "Anzeige-Positionen zurücksetzen",
+      "None": "– nichts aktiv –"
+    }
+  }
+}

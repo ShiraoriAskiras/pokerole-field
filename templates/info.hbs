@@ -1,0 +1,8 @@
+<div class="pkf-info-body">
+  {{#each cards}}{{{this}}}{{else}}<p class="pkf-empty">{{empty}}</p>{{/each}}
+  {{#if isGM}}
+  <footer class="pkf-picker-footer">
+    <button type="button" data-action="openHub"><i class="fa-solid fa-cloud-sun-rain"></i> {{localize "PKF.Hub.Open"}}</button>
+  </footer>
+  {{/if}}
+</div>
