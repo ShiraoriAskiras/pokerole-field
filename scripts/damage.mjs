@@ -210,6 +210,7 @@ export async function rollDamageWithField(item, actor, token) {
   const healUpdates = [];
   let lastDamage = 0;
   let damageBeforeEffectiveness = 0;
+  const rerollBlocks = [];
 
   const finishDamage = (rollResult, eff) => {
     let dmg = rollResult > 0 ? Math.max(Math.floor(rollResult * factor), 1) : 1;
@@ -234,7 +235,8 @@ export async function rollDamageWithField(item, actor, token) {
     const t = effectivenessCF(level);
     if (t) out += `<p><b>${t}</b></p>`;
     if (reducedBy) out += `<p class="pkf-note">${CF('Damage.ChatReduced', { n: reducedBy, weather: kWeather(weather?.id) })}</p>`;
-    out += `<p>${damageTypeText}${CF('Damage.Deals', { n: dmg })}</p>`;
+    out += `<p class="pkf-dmg-line">${damageTypeText}${CF('Damage.Deals', { n: dmg })}</p>`;
+    rerollBlocks.push({ base: damageBeforeEffectiveness, dmg, target: null, immune: level === -Infinity });
     lastDamage = dmg;
   } else {
     let leechHp = 0;
@@ -296,11 +298,12 @@ export async function rollDamageWithField(item, actor, token) {
 
       const name = defender.name;
       const typeText = luckyBy ? '' : damageTypeText;
+      rerollBlocks.push({ base: damageBeforeEffectiveness, dmg, target: dmg > 0 ? { actorId: defender.id, tokenUuid: defToken.document.uuid } : null, immune: eff === -Infinity });
       if (dmg > 0) {
         damageUpdates.push({ actorId: defender.id, tokenUuid: defToken.document.uuid, damage: dmg });
-        out += `<p>${typeText}${CF('Damage.Took', { name, n: dmg })}</p>`;
+        out += `<p class="pkf-dmg-line">${typeText}${CF('Damage.Took', { name, n: dmg })}</p>`;
       } else {
-        out += `<p>${typeText}${CF('Damage.NoDamage', { name })}</p>`;
+        out += `<p class="pkf-dmg-line">${typeText}${CF('Damage.NoDamage', { name })}</p>`;
       }
       if (applyLeechHeal) leechHp += Math.floor(dmg / 2);
       lastDamage = dmg;
@@ -335,7 +338,10 @@ export async function rollDamageWithField(item, actor, token) {
     ...chatData,
     content: out,
     flavor: CF('Damage.DialogTitle', { move: item.name }),
-    flags: { [MODULE_ID]: { weather: applyField ? weather?.id ?? null : null } }
+    flags: { [MODULE_ID]: {
+      weather: applyField ? weather?.id ?? null : null,
+      reroll: { factor, blocks: rerollBlocks, leech: !!applyLeechHeal }
+    } }
   });
   return true;
 }
