@@ -324,7 +324,7 @@ export async function rollDamageWithField(item, actor, token) {
       const label = h.label ? escapeHtml(h.label) : CF('Damage.HealButton', { n: h.amount });
       out += `<button class="pkf-action" data-pkf-action="heal" data-heals="${data}">${label}</button>`;
     }
-    if (sys.attributes?.recoil) {
+    if (sys.attributes?.recoil || ctx.forceRecoil) {
       const tokenAttr = token ? `data-token-uuid="${token.uuid}"` : '';
       out += `<button class="chat-action" data-action="recoil" data-actor-id="${actor.id}" ${tokenAttr} data-damage-before-effectiveness="${damageBeforeEffectiveness}">${CF('Damage.Recoil')}</button>`;
     }
